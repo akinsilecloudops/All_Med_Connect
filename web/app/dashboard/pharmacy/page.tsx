@@ -10,7 +10,7 @@ export default function PharmacyPortal() {
   const [toast, show] = useToast();
   const [q, setQ] = useState('');
   const [status, setStatus] = useState('All');
-  const [pharmId, setPharmId] = useState('pharm-01');
+  const [pharmId, setPharmId] = useState(() => (typeof window !== 'undefined' ? localStorage.getItem('nihms_active_pharmacy_id') || 'pharm-01' : 'pharm-01'));
 
   useEffect(() => {
     const f = () => setTick((t) => t + 1);

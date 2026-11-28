@@ -2,13 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import { NIHMSService, HospitalEquipment, ResourceOperationalStatus } from '../../../lib/services/nihmsService';
-import { Card, Badge, Field, Stat, Tabs, PageHeader, Empty, useToast, inputCls, btnPrimary, fmtDate, fmtDateTime } from '../../components/ui';
+import { Card, Badge, Field, Stat, Tabs, PageHeader, Empty, useToast, inputCls, btnPrimary, btnGhost, fmtDate, fmtDateTime } from '../../components/ui';
 
 type Tab = 'beds' | 'equipment' | 'team' | 'visits';
 
 export default function HospitalPortal() {
   const [tab, setTab] = useState<Tab>('beds');
-  const [hid, setHid] = useState('hosp-lag-01');
+  const [hid, setHid] = useState(() => (typeof window !== 'undefined' ? localStorage.getItem('nihms_active_hospital_id') || 'hosp-lag-01' : 'hosp-lag-01'));
   const [tick, setTick] = useState(0);
   const [toast, show] = useToast();
 
@@ -167,13 +167,40 @@ export default function HospitalPortal() {
 
       {tab === 'visits' && (
         <div className="grid gap-5 lg:grid-cols-2">
-          <Card title="Appointment requests">
+          <Card title="Appointment requests" subtitle="Confirm or complete incoming patient visit requests.">
             {requests.length === 0 ? <Empty>No requests</Empty> : (
               <ul className="divide-y divide-[#EEF2F6]">
                 {requests.map((r) => (
-                  <li key={r.id} className="py-3 text-sm">
-                    <div className="font-medium">{r.patientName}</div>
-                    <div className="text-[#5B6B7F]">{r.specialtyRequested} · {fmtDate(r.preferredDate)} · {r.reason}</div>
+                  <li key={r.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
+                    <div>
+                      <div className="font-medium">{r.patientName} <span className="font-mono text-xs text-[#5B6B7F]">{r.patientNumber}</span></div>
+                      <div className="text-[#5B6B7F]">{r.specialtyRequested} · {fmtDate(r.preferredDate)} · {r.reason}</div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Badge tone={r.status === 'Confirmed' || r.status === 'Completed' ? 'good' : 'warn'}>{r.status}</Badge>
+                      {r.status === 'Submitted' && (
+                        <button
+                          className={btnPrimary}
+                          onClick={() => {
+                            NIHMSService.updateAppointmentRequestStatus(r.id, 'Confirmed', `${h.name} admissions`);
+                            show(`Confirmed visit for ${r.patientName}`);
+                          }}
+                        >
+                          Confirm
+                        </button>
+                      )}
+                      {r.status === 'Confirmed' && (
+                        <button
+                          className={btnGhost}
+                          onClick={() => {
+                            NIHMSService.updateAppointmentRequestStatus(r.id, 'Completed', `${h.name} admissions`);
+                            show(`Marked ${r.patientName} visit completed`);
+                          }}
+                        >
+                          Complete
+                        </button>
+                      )}
+                    </div>
                   </li>
                 ))}
               </ul>

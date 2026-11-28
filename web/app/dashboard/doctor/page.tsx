@@ -11,8 +11,8 @@ export default function DoctorPortal() {
   const [tab, setTab] = useState<Tab>('patients');
   const [tick, setTick] = useState(0);
   const [toast, show] = useToast();
-  const [docId, setDocId] = useState('doc-1');
-  const [selId, setSelId] = useState('pat-001');
+  const [docId, setDocId] = useState(() => (typeof window !== 'undefined' ? localStorage.getItem('nihms_active_doctor_id') || 'doc-1' : 'doc-1'));
+  const [selId, setSelId] = useState(() => (typeof window !== 'undefined' ? localStorage.getItem('nihms_active_patient_id') || 'pat-001' : 'pat-001'));
   const [q, setQ] = useState('');
 
   useEffect(() => {

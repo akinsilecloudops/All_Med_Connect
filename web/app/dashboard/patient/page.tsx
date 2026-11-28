@@ -18,12 +18,11 @@ export default function PatientPortal() {
     return () => window.removeEventListener('nihms_data_updated', reload);
   }, []);
 
+  const allPatients = useMemo(() => NIHMSService.getPatients(), [tick]);
   const pat: NIHMSPatient | undefined = useMemo(() => {
-    const all = NIHMSService.getPatients();
     const id = typeof window !== 'undefined' ? localStorage.getItem('nihms_active_patient_id') : null;
-    return all.find((p) => p.id === id) || all[0];
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tick]);
+    return allPatients.find((p) => p.id === id) || allPatients[0];
+  }, [allPatients]);
 
   // Care-finder filters
   const [fState, setFState] = useState('All');
@@ -163,8 +162,26 @@ export default function PatientPortal() {
       {toast}
       <PageHeader
         title={`Hello, ${pat.fullName.split(' ')[0]}`}
-        subtitle={`Patient number ${pat.patientNumber}`}
-        right={<Badge tone="info">Blood group {pat.bloodGroup} · {pat.genotype}</Badge>}
+        subtitle={`Patient number ${pat.patientNumber} · ${pat.city}, ${pat.state}`}
+        right={
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone="info">Blood group {pat.bloodGroup} · {pat.genotype}</Badge>
+            <select
+              className={`${inputCls} w-auto`}
+              value={pat.id}
+              onChange={(e) => {
+                localStorage.setItem('nihms_active_patient_id', e.target.value);
+                reload();
+              }}
+            >
+              {allPatients.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.fullName} ({p.patientNumber})
+                </option>
+              ))}
+            </select>
+          </div>
+        }
       />
 
       <Tabs<Tab>
@@ -275,7 +292,7 @@ export default function PatientPortal() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <Field label="Location">
                 <select className={inputCls} value={fState} onChange={(e) => setFState(e.target.value)}>
-                  <option value="All">Anywhere</option><option value="Lagos">Lagos</option><option value="Abuja">Abuja</option><option value="Oyo">Ibadan</option><option value="Rivers">Port Harcourt</option>
+                  <option value="All">Anywhere</option><option value="Lagos">Lagos</option><option value="Abuja">Abuja</option><option value="Oyo">Ibadan (Oyo)</option><option value="Kano">Kano</option><option value="Enugu">Enugu</option><option value="Rivers">Port Harcourt (Rivers)</option>
                 </select>
               </Field>
               <Field label="Specialist">

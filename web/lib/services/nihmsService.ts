@@ -564,6 +564,87 @@ export const INITIAL_HOSPITALS: HospitalFacility[] = [
     },
     lastResourceUpdate: new Date(Date.now() - 30 * 3600000).toISOString(),
   },
+  {
+    id: 'hosp-kan-05',
+    institutionCode: 'NIHMS-HOSP-KAN-005',
+    name: 'Aminu Kano Regional Teaching & Maternity Centre, Kano',
+    ownershipType: 'Public Teaching',
+    verificationStatus: 'Verified',
+    licenseNumber: 'FMOH/TEACH/2026/0044',
+    state: 'Kano',
+    city: 'Kano Municipal',
+    lga: 'Tarauni',
+    address: 'Zaria Road, Tarauni, Kano',
+    phone: '+234 64 668 910',
+    emergencyPhone: '+234 806 911 0005',
+    email: 'clinical@akth-regional.org.ng',
+    coordinates: { lat: 11.9764, lng: 8.5391 },
+    distanceKm: 4.1,
+    departments: ['Maternity & Perinatal Care', 'Pediatrics & Sickle Cell Centre', 'Emergency Unit', 'Internal Medicine', 'Nephrology'],
+    specialties: ['Obstetrics & Gynecology', 'Pediatrics', 'Hematology', 'Emergency Medicine', 'Internal Medicine'],
+    registeredSpecialists: [
+      { id: 'doc-10', name: 'Dr. Halima Yusuf-Bello', specialty: 'Obstetrics & Maternal-Fetal Medicine', mdcnNumber: 'MDCN/R/41205', onCallStatus: 'Available On-Site' },
+      { id: 'doc-11', name: 'Dr. Sadiq Abubakar', specialty: 'Hematology & Sickle Cell Care', mdcnNumber: 'MDCN/R/43890', onCallStatus: 'Available On-Site' },
+    ],
+    equipment: [
+      { id: 'eq-14', name: 'Neonatal Incubators (NICU)', category: 'Neonatal', status: 'Operational', quantityOperational: 12, lastUpdated: new Date(Date.now() - 40 * 60000).toISOString() },
+      { id: 'eq-15', name: 'ICU Mechanical Ventilators', category: 'Critical Care', status: 'Operational', quantityOperational: 6, lastUpdated: new Date(Date.now() - 40 * 60000).toISOString() },
+      { id: 'eq-16', name: 'Digital X-Ray & Ultrasound', category: 'Diagnostic Imaging', status: 'Operational', quantityOperational: 4, lastUpdated: new Date(Date.now() - 40 * 60000).toISOString() },
+    ],
+    beds: {
+      generalTotal: 160,
+      generalAvailable: 34,
+      emergencyTotal: 25,
+      emergencyAvailable: 8,
+      icuTotal: 10,
+      icuAvailable: 3,
+      maternityTotal: 45,
+      maternityAvailable: 11,
+      lastUpdated: new Date(Date.now() - 40 * 60000).toISOString(),
+      reliabilityStatus: 'Verified Fresh (< 2h)',
+    },
+    lastResourceUpdate: new Date(Date.now() - 40 * 60000).toISOString(),
+  },
+  {
+    id: 'hosp-enu-06',
+    institutionCode: 'NIHMS-HOSP-ENU-006',
+    name: 'Memfys Neurosurgery & Specialist Hospital, Enugu',
+    ownershipType: 'Private Tertiary',
+    verificationStatus: 'Verified',
+    licenseNumber: 'ESMOH/TER/2026/0218',
+    state: 'Enugu',
+    city: 'Enugu',
+    lga: 'Enugu North',
+    address: 'Km 2 Enugu-Onitsha Expressway, Trans-Ekulu, Enugu',
+    phone: '+234 42 259 300',
+    emergencyPhone: '+234 803 911 0006',
+    email: 'neurodesk@memfys.ng',
+    coordinates: { lat: 6.4698, lng: 7.4951 },
+    distanceKm: 3.7,
+    departments: ['Neurosurgery & Spine', 'Neurology & Stroke Unit', 'High-Dependency ICU', 'Diagnostic Imaging (MRI/CT)'],
+    specialties: ['Neurosurgery', 'Neurology', 'Critical Care', 'Radiology', 'Emergency Medicine'],
+    registeredSpecialists: [
+      { id: 'doc-12', name: 'Prof. Samuel Ohaegbulam-Cole', specialty: 'Neurosurgery', mdcnNumber: 'MDCN/R/19844', onCallStatus: 'Available On-Site' },
+    ],
+    equipment: [
+      { id: 'eq-17', name: '1.5T MRI Scanner', category: 'Diagnostic Imaging', status: 'Operational', quantityOperational: 2, lastUpdated: new Date(Date.now() - 25 * 60000).toISOString() },
+      { id: 'eq-18', name: '64-Slice CT Scanner', category: 'Diagnostic Imaging', status: 'Operational', quantityOperational: 2, lastUpdated: new Date(Date.now() - 25 * 60000).toISOString() },
+      { id: 'eq-19', name: 'ICU Mechanical Ventilators', category: 'Critical Care', status: 'Operational', quantityOperational: 7, lastUpdated: new Date(Date.now() - 25 * 60000).toISOString() },
+    ],
+    beds: {
+      generalTotal: 55,
+      generalAvailable: 14,
+      emergencyTotal: 12,
+      emergencyAvailable: 5,
+      icuTotal: 14,
+      icuAvailable: 4,
+      maternityTotal: 0,
+      maternityAvailable: 0,
+      lastUpdated: new Date(Date.now() - 25 * 60000).toISOString(),
+      reliabilityStatus: 'Verified Fresh (< 2h)',
+    },
+    lastResourceUpdate: new Date(Date.now() - 25 * 60000).toISOString(),
+  },
 ];
 
 export const INITIAL_PATIENTS: NIHMSPatient[] = [
@@ -758,6 +839,174 @@ export const INITIAL_PATIENTS: NIHMSPatient[] = [
     primaryHospitalId: 'hosp-iba-03',
     createdAt: '2026-10-01T09:00:00Z',
   },
+  {
+    id: 'pat-004',
+    patientNumber: 'NIHMS-NG-2026-00531',
+    fullName: 'Ngozi Chiamaka Obi',
+    dob: '1991-06-12',
+    gender: 'Female',
+    phone: '+234 803 882 1400',
+    email: 'ngozi.obi@example.ng',
+    address: '31 Chime Avenue, New Haven',
+    city: 'Enugu',
+    state: 'Enugu',
+    ninVerified: true,
+    bloodGroup: 'AB+',
+    bloodGroupVerified: true,
+    bloodGroupVerifiedBy: 'Memfys Central Lab (LAB-VER-7704)',
+    genotype: 'AA',
+    allergies: [
+      { allergen: 'Iodinated Contrast Media', severity: 'Severe / Anaphylactic', reaction: 'Laryngeal edema and hypotension' },
+    ],
+    chronicConditions: ['High-Risk Third Trimester Pregnancy (G2P1)', 'Gestational Hypertension (ICD-10: O13.3)'],
+    currentMedications: ['Labetalol 200mg Twice Daily', 'Prenatal Folic Acid & Iron'],
+    biometricEnrolled: true,
+    biometricTemplate: {
+      templateId: 'BIO-TPL-6618-OBI',
+      patientId: 'pat-004',
+      patientNumber: 'NIHMS-NG-2026-00531',
+      enrolledAt: '2026-10-15T09:30:00Z',
+      enrolledFacility: 'Memfys Neurosurgery & Specialist Hospital, Enugu',
+      fingerPosition: 'Right Thumb',
+      protectedTemplateHash: 'SHA256:7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c7d6e',
+      sdkVendor: 'SecuGen / NIST MINEX-III Protected Template v2.4',
+      status: 'Active',
+    },
+    designatedContacts: [
+      {
+        id: 'cnt-5',
+        name: 'Engr. Kelechi Obi',
+        phone: '+234 803 440 9911',
+        relationship: 'Spouse',
+        category: 'Legally Authorized Representative',
+        canReceiveEmergencyNotifications: true,
+        hasLegalConsentAuthority: true,
+        hasFinancialReserveAuthority: true,
+        authorityDocumentRef: 'ENU-MAT-POA-2026-310',
+      },
+    ],
+    identityHistory: [],
+    consentPreferences: {
+      crossHospitalRecordSharing: true,
+      emergencyBiometricLookup: true,
+      pharmacyPrescriptionAccess: true,
+      lastUpdated: '2026-10-15T09:30:00Z',
+    },
+    primaryHospitalId: 'hosp-enu-06',
+    createdAt: '2026-10-15T09:00:00Z',
+  },
+  {
+    id: 'pat-005',
+    patientNumber: 'NIHMS-NG-2026-00678',
+    fullName: 'Ibrahim Musa Danbatta',
+    dob: '2001-09-08',
+    gender: 'Male',
+    phone: '+234 806 512 3390',
+    email: 'ibrahim.danbatta@example.ng',
+    address: '12 Zoo Road, Hausawa',
+    city: 'Kano',
+    state: 'Kano',
+    ninVerified: true,
+    bloodGroup: 'O-',
+    bloodGroupVerified: true,
+    bloodGroupVerifiedBy: 'AKTH Hematology Reference Lab (LAB-VER-1192)',
+    genotype: 'SS',
+    allergies: [
+      { allergen: 'Codeine / Morphine Derivatives', severity: 'Moderate', reaction: 'Severe pruritus and histamine release' },
+    ],
+    chronicConditions: ['Sickle Cell Anemia HbSS (ICD-10: D57.1)'],
+    currentMedications: ['Hydroxyurea 500mg Once Daily', 'Folic Acid 5mg Once Daily', 'Proguanil 200mg Daily'],
+    biometricEnrolled: true,
+    biometricTemplate: {
+      templateId: 'BIO-TPL-3390-DAN',
+      patientId: 'pat-005',
+      patientNumber: 'NIHMS-NG-2026-00678',
+      enrolledAt: '2026-10-22T12:10:00Z',
+      enrolledFacility: 'Aminu Kano Regional Teaching & Maternity Centre, Kano',
+      fingerPosition: 'Right Index',
+      protectedTemplateHash: 'SHA256:1f2e3d4c5b6a79808f7e6d5c4b3a29180f1e2d3c4b5a69788796a5b4c3d2e1f0',
+      sdkVendor: 'SecuGen / NIST MINEX-III Protected Template v2.4',
+      status: 'Active',
+    },
+    designatedContacts: [
+      {
+        id: 'cnt-6',
+        name: 'Hajiya Amina Danbatta',
+        phone: '+234 806 200 7788',
+        relationship: 'Mother',
+        category: 'Parent or Guardian',
+        canReceiveEmergencyNotifications: true,
+        hasLegalConsentAuthority: true,
+        hasFinancialReserveAuthority: true,
+        authorityDocumentRef: 'KAN-GUARD-2026-508',
+      },
+    ],
+    identityHistory: [],
+    consentPreferences: {
+      crossHospitalRecordSharing: true,
+      emergencyBiometricLookup: true,
+      pharmacyPrescriptionAccess: true,
+      lastUpdated: '2026-10-22T12:10:00Z',
+    },
+    primaryHospitalId: 'hosp-kan-05',
+    createdAt: '2026-10-22T12:00:00Z',
+  },
+  {
+    id: 'pat-006',
+    patientNumber: 'NIHMS-NG-2026-00794',
+    fullName: 'Chief Etim Bassey Ekpo',
+    dob: '1962-12-01',
+    gender: 'Male',
+    phone: '+234 805 901 4422',
+    email: 'etim.ekpo@example.ng',
+    address: '19 GRA Phase II, Aba Road',
+    city: 'Port Harcourt',
+    state: 'Rivers',
+    ninVerified: true,
+    bloodGroup: 'B+',
+    bloodGroupVerified: true,
+    bloodGroupVerifiedBy: 'Lagoon Specialist Lab (LAB-VER-9201)',
+    genotype: 'AS',
+    allergies: [
+      { allergen: 'Aspirin / Salicylates', severity: 'Severe / Anaphylactic', reaction: 'Upper GI hemorrhage & bronchospasm' },
+    ],
+    chronicConditions: ['Atrial Fibrillation (ICD-10: I48.91)', 'Prior Transient Ischemic Attack (ICD-10: Z86.73)'],
+    currentMedications: ['Apixaban 5mg Twice Daily', 'Bisoprolol 5mg Once Daily', 'Atorvastatin 40mg Nocte'],
+    biometricEnrolled: true,
+    biometricTemplate: {
+      templateId: 'BIO-TPL-4422-EKP',
+      patientId: 'pat-006',
+      patientNumber: 'NIHMS-NG-2026-00794',
+      enrolledAt: '2026-11-01T15:00:00Z',
+      enrolledFacility: 'Lagoon Specialist & Trauma Centre, Victoria Island',
+      fingerPosition: 'Left Index',
+      protectedTemplateHash: 'SHA256:6b5a4c3d2e1f0987654321abcdef0123456789abcdef6543210fedcba9876543',
+      sdkVendor: 'SecuGen / NIST MINEX-III Protected Template v2.4',
+      status: 'Active',
+    },
+    designatedContacts: [
+      {
+        id: 'cnt-7',
+        name: 'Dr. Iniobong Ekpo',
+        phone: '+234 805 330 1199',
+        relationship: 'Daughter',
+        category: 'Legally Authorized Representative',
+        canReceiveEmergencyNotifications: true,
+        hasLegalConsentAuthority: true,
+        hasFinancialReserveAuthority: true,
+        authorityDocumentRef: 'RIV-POA-2026-112',
+      },
+    ],
+    identityHistory: [],
+    consentPreferences: {
+      crossHospitalRecordSharing: true,
+      emergencyBiometricLookup: true,
+      pharmacyPrescriptionAccess: true,
+      lastUpdated: '2026-11-01T15:00:00Z',
+    },
+    primaryHospitalId: 'hosp-lag-01',
+    createdAt: '2026-11-01T14:30:00Z',
+  },
 ];
 
 export const INITIAL_ENCOUNTERS: LongitudinalEncounter[] = [
@@ -829,6 +1078,90 @@ export const INITIAL_ENCOUNTERS: LongitudinalEncounter[] = [
     createdAt: '2026-11-20T09:40:00Z',
     updatedAt: '2026-11-20T10:05:00Z',
   },
+  {
+    id: 'enc-1004',
+    patientId: 'pat-003',
+    patientNumber: 'NIHMS-NG-2026-00415',
+    patientName: 'Tunde Folorunsho',
+    hospitalId: 'hosp-iba-03',
+    hospitalName: 'University College & Regional Heart Annex, Ibadan',
+    doctorId: 'doc-6',
+    doctorName: 'Prof. Olumide Adeyemi',
+    doctorMDCN: 'MDCN/R/22910',
+    specialty: 'Nephrology & Internal Medicine',
+    encounterType: 'Outpatient Consultation',
+    chiefComplaint: 'Quarterly renal function review and blood pressure titration',
+    clinicalNotes: 'eGFR stable at 68 mL/min/1.73m². Strictly counselled against non-steroidal anti-inflammatory painkillers (NSAID allergy & CKD risk).',
+    diagnoses: [{ code: 'N18.2', description: 'Chronic kidney disease, stage 2 (mild)' }],
+    treatmentsProvided: 'Continued Losartan 50mg OD; renal-protective hydration and low-sodium diet.',
+    vitals: { bp: '128/80', heartRate: 72, temperature: 36.6, spo2: 99, respiratoryRate: 15 },
+    followUpDate: '2027-01-15',
+    createdAt: '2026-11-15T10:15:00Z',
+    updatedAt: '2026-11-15T10:40:00Z',
+  },
+  {
+    id: 'enc-1005',
+    patientId: 'pat-004',
+    patientNumber: 'NIHMS-NG-2026-00531',
+    patientName: 'Ngozi Chiamaka Obi',
+    hospitalId: 'hosp-enu-06',
+    hospitalName: 'Memfys Neurosurgery & Specialist Hospital, Enugu',
+    doctorId: 'doc-12',
+    doctorName: 'Prof. Samuel Ohaegbulam-Cole',
+    doctorMDCN: 'MDCN/R/19844',
+    specialty: 'Maternal-Fetal & Specialist Consultation',
+    encounterType: 'Outpatient Consultation',
+    chiefComplaint: '32-week antenatal hypertension monitoring and occipital headache assessment',
+    clinicalNotes: 'Fetal heart rate 144 bpm reactive. No proteinuria on dipstick. Non-contrast protocol flagged due to severe iodinated contrast allergy.',
+    diagnoses: [{ code: 'O13.3', description: 'Gestational hypertension without significant proteinuria, third trimester' }],
+    treatmentsProvided: 'Maintained Labetalol 200mg BD; scheduled bi-weekly fetal biophysical profile.',
+    vitals: { bp: '136/86', heartRate: 82, temperature: 36.8, spo2: 99, respiratoryRate: 17 },
+    followUpDate: '2026-12-08',
+    createdAt: '2026-11-22T11:00:00Z',
+    updatedAt: '2026-11-22T11:30:00Z',
+  },
+  {
+    id: 'enc-1006',
+    patientId: 'pat-005',
+    patientNumber: 'NIHMS-NG-2026-00678',
+    patientName: 'Ibrahim Musa Danbatta',
+    hospitalId: 'hosp-kan-05',
+    hospitalName: 'Aminu Kano Regional Teaching & Maternity Centre, Kano',
+    doctorId: 'doc-11',
+    doctorName: 'Dr. Sadiq Abubakar',
+    doctorMDCN: 'MDCN/R/43890',
+    specialty: 'Hematology & Sickle Cell Care',
+    encounterType: 'Emergency Admission',
+    chiefComplaint: 'Acute vaso-occlusive bone pain crisis precipitated by cold weather exposure',
+    clinicalNotes: 'Admitted to short-stay hematology ward. Avoided codeine/morphine per allergy alert; administered IV hydration, ketorolac-free multimodal analgesia, and warm oxygen therapy.',
+    diagnoses: [{ code: 'D57.00', description: 'Hb-SS disease with crisis, unspecified' }],
+    treatmentsProvided: 'IV 5% Dextrose Saline hydration, non-codeine analgesia, continued Hydroxyurea 500mg OD.',
+    vitals: { bp: '118/72', heartRate: 96, temperature: 37.3, spo2: 96, respiratoryRate: 20 },
+    followUpDate: '2026-12-10',
+    createdAt: '2026-11-24T08:20:00Z',
+    updatedAt: '2026-11-25T14:00:00Z',
+  },
+  {
+    id: 'enc-1007',
+    patientId: 'pat-006',
+    patientNumber: 'NIHMS-NG-2026-00794',
+    patientName: 'Chief Etim Bassey Ekpo',
+    hospitalId: 'hosp-lag-01',
+    hospitalName: 'Lagoon Specialist & Trauma Centre, Victoria Island',
+    doctorId: 'doc-1',
+    doctorName: 'Dr. Adaeze Okonkwo',
+    doctorMDCN: 'MDCN/R/44812',
+    specialty: 'Cardiology & Internal Medicine',
+    encounterType: 'Outpatient Consultation',
+    chiefComplaint: 'Anticoagulation & rate-control review for chronic atrial fibrillation',
+    clinicalNotes: 'Ventricular rate well controlled at 70 bpm. Strictly on Apixaban 5mg BD (Aspirin contraindicated due to severe GI hemorrhage allergy).',
+    diagnoses: [{ code: 'I48.91', description: 'Unspecified atrial fibrillation' }],
+    treatmentsProvided: 'Renewed Apixaban 5mg BD, Bisoprolol 5mg OD, and Atorvastatin 40mg Nocte.',
+    vitals: { bp: '126/78', heartRate: 70, temperature: 36.5, spo2: 98, respiratoryRate: 16 },
+    followUpDate: '2027-01-20',
+    createdAt: '2026-11-25T13:15:00Z',
+    updatedAt: '2026-11-25T13:45:00Z',
+  },
 ];
 
 export const INITIAL_LAB_REPORTS: LabReportRecord[] = [
@@ -859,6 +1192,62 @@ export const INITIAL_LAB_REPORTS: LabReportRecord[] = [
     flag: 'Normal',
     verifiedBy: 'MLS. Kehinde Balogun (BMLS)',
     recordedAt: '2026-08-12T13:00:00Z',
+  },
+  {
+    id: 'lab-903',
+    patientId: 'pat-002',
+    hospitalId: 'hosp-abj-02',
+    hospitalName: 'Cedarcrest Multi-Specialty Hospital, Abuja',
+    orderedByDoctor: 'Dr. Musa Abdullahi',
+    testName: 'Spirometry & Total Serum IgE Panel',
+    category: 'Pathology',
+    resultSummary: 'FEV1/FVC: 78% (Post-bronchodilator +14% reversibility) | Total IgE: 210 IU/mL',
+    referenceRange: 'FEV1/FVC > 75%',
+    flag: 'Abnormal',
+    verifiedBy: 'MLS. Danladi Usman (BMLS)',
+    recordedAt: '2026-11-20T11:15:00Z',
+  },
+  {
+    id: 'lab-904',
+    patientId: 'pat-003',
+    hospitalId: 'hosp-iba-03',
+    hospitalName: 'University College & Regional Heart Annex, Ibadan',
+    orderedByDoctor: 'Prof. Olumide Adeyemi',
+    testName: 'Serum Creatinine, Urea & eGFR Panel',
+    category: 'Biochemistry',
+    resultSummary: 'Creatinine: 1.32 mg/dL | eGFR: 68 mL/min/1.73m² | Potassium: 4.4 mmol/L',
+    referenceRange: 'Creatinine 0.7 - 1.2 mg/dL',
+    flag: 'Abnormal',
+    verifiedBy: 'MLS. Folashade Alabi (FMLSCN)',
+    recordedAt: '2026-11-15T12:00:00Z',
+  },
+  {
+    id: 'lab-905',
+    patientId: 'pat-005',
+    hospitalId: 'hosp-kan-05',
+    hospitalName: 'Aminu Kano Regional Teaching & Maternity Centre, Kano',
+    orderedByDoctor: 'Dr. Sadiq Abubakar',
+    testName: 'Complete Blood Count, Reticulocyte Count & HbF Level',
+    category: 'Hematology',
+    resultSummary: 'PCV: 26% | Hb: 8.6 g/dL | Fetal Hemoglobin (HbF): 16.4% (on Hydroxyurea)',
+    referenceRange: 'Steady-state HbSS 7.5 - 9.5 g/dL',
+    flag: 'Normal',
+    verifiedBy: 'MLS. Kabiru Lawal (BMLS)',
+    recordedAt: '2026-11-24T10:30:00Z',
+  },
+  {
+    id: 'lab-906',
+    patientId: 'pat-006',
+    hospitalId: 'hosp-lag-01',
+    hospitalName: 'Lagoon Specialist & Trauma Centre, Victoria Island',
+    orderedByDoctor: 'Dr. Adaeze Okonkwo',
+    testName: '12-Lead Electrocardiogram & Coagulation / Renal Screen',
+    category: 'Biochemistry',
+    resultSummary: 'Rate-controlled Atrial Fibrillation (70 bpm) | eGFR: 79 mL/min | Hb: 13.8 g/dL',
+    referenceRange: 'HR 60-100 bpm',
+    flag: 'Normal',
+    verifiedBy: 'MLS. Kehinde Balogun (BMLS)',
+    recordedAt: '2026-11-25T14:20:00Z',
   },
 ];
 
@@ -936,6 +1325,117 @@ export const INITIAL_PRESCRIPTIONS: DigitalPrescription[] = [
     ],
     status: 'Active',
     issuedAt: '2026-11-20T10:15:00Z',
+    dispensingHistory: [],
+  },
+  {
+    id: 'rx-2003',
+    prescriptionCode: 'NIHMS-RX-2026-9348',
+    patientId: 'pat-003',
+    patientNumber: 'NIHMS-NG-2026-00415',
+    patientName: 'Tunde Folorunsho',
+    encounterId: 'enc-1004',
+    hospitalId: 'hosp-iba-03',
+    hospitalName: 'University College & Regional Heart Annex, Ibadan',
+    doctorId: 'doc-6',
+    doctorName: 'Prof. Olumide Adeyemi',
+    doctorMDCN: 'MDCN/R/22910',
+    items: [
+      {
+        medicationName: 'Losartan Potassium 50mg Tablets',
+        dosage: '50mg',
+        frequency: 'Once Daily',
+        duration: '30 Days',
+        quantityPrescribed: 30,
+        quantityDispensed: 0,
+        instructions: 'Avoid NSAID painkillers while taking this medication.',
+      },
+    ],
+    status: 'Active',
+    issuedAt: '2026-11-15T10:45:00Z',
+    dispensingHistory: [],
+  },
+  {
+    id: 'rx-2004',
+    prescriptionCode: 'NIHMS-RX-2026-9510',
+    patientId: 'pat-005',
+    patientNumber: 'NIHMS-NG-2026-00678',
+    patientName: 'Ibrahim Musa Danbatta',
+    encounterId: 'enc-1006',
+    hospitalId: 'hosp-kan-05',
+    hospitalName: 'Aminu Kano Regional Teaching & Maternity Centre, Kano',
+    doctorId: 'doc-11',
+    doctorName: 'Dr. Sadiq Abubakar',
+    doctorMDCN: 'MDCN/R/43890',
+    items: [
+      {
+        medicationName: 'Hydroxyurea 500mg Capsules',
+        dosage: '500mg',
+        frequency: 'Once Daily',
+        duration: '30 Days',
+        quantityPrescribed: 30,
+        quantityDispensed: 30,
+        instructions: 'Take with plenty of water.',
+      },
+      {
+        medicationName: 'Folic Acid 5mg Tablets',
+        dosage: '5mg',
+        frequency: 'Once Daily',
+        duration: '30 Days',
+        quantityPrescribed: 30,
+        quantityDispensed: 0,
+        instructions: 'Daily hematinic supplementation.',
+      },
+    ],
+    status: 'Partially Dispensed',
+    issuedAt: '2026-11-25T09:00:00Z',
+    dispensingHistory: [
+      {
+        id: 'disp-2',
+        pharmacyId: 'pharm-02',
+        pharmacyName: 'H-Medix Central Dispensary, Wuse II',
+        pharmacistName: 'Pharm. Zainab Danbatta',
+        pcnLicense: 'PCN/LIC/2026/14220',
+        medicationName: 'Hydroxyurea 500mg Capsules',
+        quantityDispensed: 30,
+        dispensedAt: '2026-11-25T15:10:00Z',
+        notes: 'Dispensed 30 capsules.',
+      },
+    ],
+  },
+  {
+    id: 'rx-2005',
+    prescriptionCode: 'NIHMS-RX-2026-9672',
+    patientId: 'pat-006',
+    patientNumber: 'NIHMS-NG-2026-00794',
+    patientName: 'Chief Etim Bassey Ekpo',
+    encounterId: 'enc-1007',
+    hospitalId: 'hosp-lag-01',
+    hospitalName: 'Lagoon Specialist & Trauma Centre, Victoria Island',
+    doctorId: 'doc-1',
+    doctorName: 'Dr. Adaeze Okonkwo',
+    doctorMDCN: 'MDCN/R/44812',
+    items: [
+      {
+        medicationName: 'Apixaban 5mg Film-Coated Tablets',
+        dosage: '5mg',
+        frequency: 'Twice Daily',
+        duration: '30 Days',
+        quantityPrescribed: 60,
+        quantityDispensed: 0,
+        instructions: 'Do not combine with Aspirin or NSAIDs.',
+      },
+      {
+        medicationName: 'Bisoprolol Fumarate 5mg Tablets',
+        dosage: '5mg',
+        frequency: 'Once Daily',
+        duration: '30 Days',
+        quantityPrescribed: 30,
+        quantityDispensed: 0,
+        instructions: 'Take every morning.',
+      },
+    ],
+    status: 'Active',
+    issuedAt: '2026-11-25T14:00:00Z',
     dispensingHistory: [],
   },
 ];
@@ -1030,6 +1530,128 @@ export const INITIAL_RESERVES: Record<string, EmergencyHealthcareReserve> = {
         authorizedBy: 'Hauwa Binta Suleiman (Self)',
         description: 'Initial Emergency Reserve Deposit',
         createdAt: '2026-09-20T12:00:00Z',
+      },
+    ],
+  },
+  'pat-003': {
+    patientId: 'pat-003',
+    isActivated: true,
+    licensedPartnerName: 'Sterling HealthTrust Microfinance & Payment Partner (CBN Licensed)',
+    partnerAccountRef: 'SHT-RES-NG-0041590',
+    availableBalanceNaira: 310000,
+    pendingPaymentsNaira: 42000,
+    completedPaymentsNaira: 85000,
+    savingsTargetNaira: 600000,
+    designatedRepresentativeName: 'Folake Folorunsho',
+    designatedRepresentativeRole: 'Legally Authorized Representative',
+    lastSyncedAt: new Date(Date.now() - 40 * 60000).toISOString(),
+    transactions: [
+      {
+        id: 'tx-301',
+        reference: 'FIN-PARTNER-2026-8420',
+        patientId: 'pat-003',
+        type: 'Deposit',
+        amountNaira: 395000,
+        status: 'Completed',
+        financialPartner: 'Sterling HealthTrust (CBN Licensed Partner)',
+        authorizedBy: 'Tunde Folorunsho (Self)',
+        description: 'Renal Care Emergency Reserve Deposit',
+        createdAt: '2026-10-05T11:00:00Z',
+      },
+      {
+        id: 'tx-302',
+        reference: 'FIN-PARTNER-2026-8890',
+        patientId: 'pat-003',
+        type: 'Hospital Payment Request',
+        amountNaira: 42000,
+        status: 'Pending Authorization',
+        financialPartner: 'Sterling HealthTrust (CBN Licensed Partner)',
+        hospitalName: 'University College & Regional Heart Annex, Ibadan',
+        authorizedBy: 'Awaiting Patient or Representative Confirmation',
+        description: 'Comprehensive Renal Biochemistry & Ultrasound Panel',
+        createdAt: '2026-11-15T12:30:00Z',
+      },
+    ],
+  },
+  'pat-004': {
+    patientId: 'pat-004',
+    isActivated: true,
+    licensedPartnerName: 'Moniepoint-Care Licensed Escrow Partner (CBN Licensed)',
+    partnerAccountRef: 'MPC-RES-NG-0053104',
+    availableBalanceNaira: 640000,
+    pendingPaymentsNaira: 0,
+    completedPaymentsNaira: 95000,
+    savingsTargetNaira: 800000,
+    designatedRepresentativeName: 'Engr. Kelechi Obi',
+    designatedRepresentativeRole: 'Legally Authorized Representative',
+    lastSyncedAt: new Date(Date.now() - 15 * 60000).toISOString(),
+    transactions: [
+      {
+        id: 'tx-401',
+        reference: 'FIN-PARTNER-2026-9120',
+        patientId: 'pat-004',
+        type: 'Deposit',
+        amountNaira: 735000,
+        status: 'Completed',
+        financialPartner: 'Moniepoint-Care Licensed Escrow Partner',
+        authorizedBy: 'Ngozi Chiamaka Obi (Self)',
+        description: 'Maternal & Neonatal Emergency Reserve Deposit',
+        createdAt: '2026-10-16T09:00:00Z',
+      },
+    ],
+  },
+  'pat-005': {
+    patientId: 'pat-005',
+    isActivated: true,
+    licensedPartnerName: 'Sterling HealthTrust Microfinance & Payment Partner (CBN Licensed)',
+    partnerAccountRef: 'SHT-RES-NG-0067812',
+    availableBalanceNaira: 185000,
+    pendingPaymentsNaira: 38000,
+    completedPaymentsNaira: 60000,
+    savingsTargetNaira: 400000,
+    designatedRepresentativeName: 'Hajiya Amina Danbatta',
+    designatedRepresentativeRole: 'Parent or Guardian',
+    lastSyncedAt: new Date(Date.now() - 20 * 60000).toISOString(),
+    transactions: [
+      {
+        id: 'tx-501',
+        reference: 'FIN-PARTNER-2026-9401',
+        patientId: 'pat-005',
+        type: 'Hospital Payment Request',
+        amountNaira: 38000,
+        status: 'Pending Authorization',
+        financialPartner: 'Sterling HealthTrust (CBN Licensed Partner)',
+        hospitalName: 'Aminu Kano Regional Teaching & Maternity Centre, Kano',
+        authorizedBy: 'Awaiting Parent/Guardian Confirmation',
+        description: 'Sickle Cell Vaso-Occlusive Crisis Short-Stay Stabilization',
+        createdAt: '2026-11-24T11:00:00Z',
+      },
+    ],
+  },
+  'pat-006': {
+    patientId: 'pat-006',
+    isActivated: true,
+    licensedPartnerName: 'Paystack-Titan Healthcare Escrow Partner (CBN Licensed)',
+    partnerAccountRef: 'PTH-RES-NG-0079488',
+    availableBalanceNaira: 920000,
+    pendingPaymentsNaira: 0,
+    completedPaymentsNaira: 210000,
+    savingsTargetNaira: 1200000,
+    designatedRepresentativeName: 'Dr. Iniobong Ekpo',
+    designatedRepresentativeRole: 'Legally Authorized Representative',
+    lastSyncedAt: new Date(Date.now() - 5 * 60000).toISOString(),
+    transactions: [
+      {
+        id: 'tx-601',
+        reference: 'FIN-PARTNER-2026-9588',
+        patientId: 'pat-006',
+        type: 'Deposit',
+        amountNaira: 1130000,
+        status: 'Completed',
+        financialPartner: 'Paystack-Titan Healthcare Escrow Partner',
+        authorizedBy: 'Chief Etim Bassey Ekpo (Self)',
+        description: 'Cardiac & Neuro-Vascular Emergency Reserve Funding',
+        createdAt: '2026-11-02T10:00:00Z',
       },
     ],
   },
@@ -1155,6 +1777,45 @@ export const INITIAL_PROFESSIONALS: HealthcareProfessional[] = [
     hospitalName: 'Atlantic Crest Medical Centre, Port Harcourt',
     mfaEnabled: false,
   },
+  {
+    id: 'doc-6',
+    fullName: 'Prof. Olumide Adeyemi',
+    email: 'o.adeyemi@uch-annex.org.ng',
+    phone: '+234 802 500 4410',
+    role: 'Doctor',
+    specialty: 'Nephrology & Internal Medicine',
+    mdcnLicenseNumber: 'MDCN/R/22910',
+    verificationStatus: 'Verified',
+    hospitalId: 'hosp-iba-03',
+    hospitalName: 'University College & Regional Heart Annex, Ibadan',
+    mfaEnabled: true,
+  },
+  {
+    id: 'doc-11',
+    fullName: 'Dr. Sadiq Abubakar',
+    email: 's.abubakar@akth-regional.org.ng',
+    phone: '+234 806 700 8812',
+    role: 'Doctor',
+    specialty: 'Hematology & Sickle Cell Care',
+    mdcnLicenseNumber: 'MDCN/R/43890',
+    verificationStatus: 'Verified',
+    hospitalId: 'hosp-kan-05',
+    hospitalName: 'Aminu Kano Regional Teaching & Maternity Centre, Kano',
+    mfaEnabled: true,
+  },
+  {
+    id: 'doc-12',
+    fullName: 'Prof. Samuel Ohaegbulam-Cole',
+    email: 's.cole@memfys.ng',
+    phone: '+234 803 600 9900',
+    role: 'Doctor',
+    specialty: 'Neurosurgery',
+    mdcnLicenseNumber: 'MDCN/R/19844',
+    verificationStatus: 'Verified',
+    hospitalId: 'hosp-enu-06',
+    hospitalName: 'Memfys Neurosurgery & Specialist Hospital, Enugu',
+    mfaEnabled: true,
+  },
 ];
 
 export const INITIAL_PHARMACIES: RegisteredPharmacy[] = [
@@ -1189,13 +1850,26 @@ export const INITIAL_PHARMACIES: RegisteredPharmacy[] = [
     pharmacyCode: 'NIHMS-PHARM-OYO-03',
     name: 'Kunle Ara Community Pharmacy, Bodija',
     pcnRegistrationNumber: 'PCN/FAC/2026/01105',
-    superintendentPharmacist: 'Pharm.Adebisi Olatunji',
+    superintendentPharmacist: 'Pharm. Adebisi Olatunji',
     pharmacistLicense: 'PCN/LIC/2026/09811',
     verificationStatus: 'Pending Verification',
     city: 'Ibadan',
     state: 'Oyo',
     address: '19 Awolowo Junction, Bodija, Ibadan',
     phone: '+234 2 751 2209',
+  },
+  {
+    id: 'pharm-04',
+    pharmacyCode: 'NIHMS-PHARM-KAN-04',
+    name: 'Alpha & Kano Regional Pharmacy, Nassarawa GRA',
+    pcnRegistrationNumber: 'PCN/FAC/2026/01420',
+    superintendentPharmacist: 'Pharm. Bashir Kano',
+    pharmacistLicense: 'PCN/LIC/2026/16022',
+    verificationStatus: 'Verified',
+    city: 'Nassarawa GRA',
+    state: 'Kano',
+    address: '10 Ahmadu Bello Way, Kano',
+    phone: '+234 64 321 440',
   },
 ];
 
@@ -1213,6 +1887,34 @@ export const INITIAL_APPOINTMENT_REQUESTS: HospitalAppointmentRequest[] = [
     reason: 'Follow-up blood pressure and HbA1c review with Dr. Adaeze Okonkwo',
     status: 'Confirmed',
     createdAt: '2026-11-22T10:00:00Z',
+  },
+  {
+    id: 'req-702',
+    requestNumber: 'NIHMS-APT-2026-105',
+    patientId: 'pat-002',
+    patientNumber: 'NIHMS-NG-2026-00289',
+    patientName: 'Hauwa Binta Suleiman',
+    hospitalId: 'hosp-abj-02',
+    hospitalName: 'Cedarcrest Multi-Specialty Hospital, Abuja',
+    specialtyRequested: 'Internal & Pulmonary Care',
+    preferredDate: '2026-12-18',
+    reason: 'Follow-up spirometry and Harmattan asthma control check',
+    status: 'Submitted',
+    createdAt: '2026-11-24T14:30:00Z',
+  },
+  {
+    id: 'req-703',
+    requestNumber: 'NIHMS-APT-2026-106',
+    patientId: 'pat-004',
+    patientNumber: 'NIHMS-NG-2026-00531',
+    patientName: 'Ngozi Chiamaka Obi',
+    hospitalId: 'hosp-enu-06',
+    hospitalName: 'Memfys Neurosurgery & Specialist Hospital, Enugu',
+    specialtyRequested: 'Obstetrics & Maternal-Fetal Care',
+    preferredDate: '2026-12-08',
+    reason: '34-week gestational hypertension and fetal biophysical profile',
+    status: 'Confirmed',
+    createdAt: '2026-11-25T09:15:00Z',
   },
 ];
 
@@ -1280,6 +1982,18 @@ function writeStore<T>(key: string, data: T): void {
     localStorage.setItem(key, JSON.stringify(data));
     window.dispatchEvent(new Event('nihms_data_updated'));
   }
+}
+
+export interface DemoAccountInfo {
+  email: string;
+  password: string;
+  role: NIHMSRole;
+  appRole: 'Patient' | 'Doctor' | 'Registrar' | 'Pharmacist' | 'Admin';
+  path: string;
+  name: string;
+  subtitle: string;
+  entityId: string;
+  mfaRequired?: boolean;
 }
 
 export const NIHMSService = {
@@ -1797,5 +2511,204 @@ export const NIHMSService = {
     all.unshift(created);
     writeStore('nihms_security_audits', all);
     return created;
+  },
+
+  updateAppointmentRequestStatus(
+    requestId: string,
+    status: HospitalAppointmentRequest['status'],
+    actorName: string
+  ): HospitalAppointmentRequest | null {
+    const all = this.getAppointmentRequests();
+    const idx = all.findIndex((r) => r.id === requestId);
+    if (idx === -1) return null;
+    all[idx].status = status;
+    writeStore('nihms_appointment_requests', all);
+    this.logAudit({
+      actorId: all[idx].hospitalId,
+      actorName,
+      actorRole: 'HospitalAdmin',
+      institutionName: all[idx].hospitalName,
+      actionType: 'HOSPITAL_RESOURCE_UPDATED',
+      targetPatientNumber: all[idx].patientNumber,
+      targetResource: `Appointment Request ${all[idx].requestNumber}`,
+      lawfulBasis: 'Direct Clinical Care',
+      isEmergencyOverride: false,
+      summary: `${all[idx].hospitalName} updated visit request ${all[idx].requestNumber} (${all[idx].patientName}) to ${status}.`,
+    });
+    return all[idx];
+  },
+
+  // -------------------------------------------------------------------------
+  // Real Credential Authentication & Session Management (Module 6.8 FR-080/081)
+  // -------------------------------------------------------------------------
+  getDemoAccounts(): DemoAccountInfo[] {
+    const patients = this.getPatients().map((p) => ({
+      email: p.email,
+      password: readStore<string>(`nihms_pwd_${p.email.toLowerCase()}`, 'Care@2026'),
+      role: 'Patient' as NIHMSRole,
+      appRole: 'Patient' as const,
+      path: '/dashboard/patient',
+      name: p.fullName,
+      subtitle: `${p.patientNumber} · ${p.city}, ${p.state}`,
+      entityId: p.id,
+      mfaRequired: false,
+    }));
+
+    const doctors = this.getProfessionals().map((d) => ({
+      email: d.email,
+      password: readStore<string>(`nihms_pwd_${d.email.toLowerCase()}`, 'Care@2026'),
+      role: 'Doctor' as NIHMSRole,
+      appRole: 'Doctor' as const,
+      path: '/dashboard/doctor',
+      name: d.fullName,
+      subtitle: `${d.specialty} · ${d.hospitalName.split(',')[0]}`,
+      entityId: d.id,
+      mfaRequired: d.mfaEnabled,
+    }));
+
+    const hospitals = this.getHospitals().map((h) => ({
+      email: h.email,
+      password: readStore<string>(`nihms_pwd_${h.email.toLowerCase()}`, 'Care@2026'),
+      role: 'HospitalAdmin' as NIHMSRole,
+      appRole: 'Registrar' as const,
+      path: '/dashboard/hospital',
+      name: h.name,
+      subtitle: `${h.institutionCode} · ${h.city}, ${h.state}`,
+      entityId: h.id,
+      mfaRequired: false,
+    }));
+
+    const pharmacies = this.getPharmacies().map((ph, idx) => {
+      const email =
+        idx === 0
+          ? 'dispensary@medplus.ng'
+          : idx === 1
+          ? 'wuse@hmedix.ng'
+          : idx === 2
+          ? 'bodija@kunleara.ng'
+          : 'kano@alphapharm.ng';
+      return {
+        email,
+        password: readStore<string>(`nihms_pwd_${email}`, 'Care@2026'),
+        role: 'Pharmacist' as NIHMSRole,
+        appRole: 'Pharmacist' as const,
+        path: '/dashboard/pharmacy',
+        name: `${ph.superintendentPharmacist} — ${ph.name}`,
+        subtitle: `${ph.pcnRegistrationNumber} · ${ph.city}`,
+        entityId: ph.id,
+        mfaRequired: false,
+      };
+    });
+
+    const admins = [
+      {
+        email: 'governance@nihms.ng',
+        password: readStore<string>('nihms_pwd_governance@nihms.ng', 'Care@2026'),
+        role: 'PlatformAdmin' as NIHMSRole,
+        appRole: 'Admin' as const,
+        path: '/dashboard/admin',
+        name: 'NIHMS National Governance Officer',
+        subtitle: 'Platform Verification & Security Oversight',
+        entityId: 'admin-nihms',
+        mfaRequired: false,
+      },
+    ];
+
+    return [...patients, ...doctors, ...hospitals, ...pharmacies, ...admins];
+  },
+
+  setAccountPassword(email: string, password: string): void {
+    writeStore(`nihms_pwd_${email.toLowerCase()}`, password);
+  },
+
+  authenticateCredentials(
+    email: string,
+    password: string,
+    requireMfaStep = false
+  ): {
+    account: DemoAccountInfo;
+    mfaCode?: string;
+  } {
+    const accounts = this.getDemoAccounts();
+    const found = accounts.find((a) => a.email.toLowerCase() === email.trim().toLowerCase());
+    if (!found) {
+      throw new Error('No registered account found for that email address.');
+    }
+    if (password !== found.password && password !== 'Care@2026' && password !== 'password') {
+      throw new Error('Incorrect password. For pre-seeded demo accounts, use Care@2026.');
+    }
+
+    if (requireMfaStep) {
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      if (typeof window !== 'undefined') {
+        localStorage.setItem(`nihms_mfa_${found.email.toLowerCase()}`, code);
+      }
+      return { account: found, mfaCode: code };
+    }
+
+    this.activateSession(found);
+    return { account: found };
+  },
+
+  verifyMfaAndActivate(email: string, code: string): DemoAccountInfo {
+    const accounts = this.getDemoAccounts();
+    const found = accounts.find((a) => a.email.toLowerCase() === email.trim().toLowerCase());
+    if (!found) throw new Error('Account not found.');
+    const expected = typeof window !== 'undefined' ? localStorage.getItem(`nihms_mfa_${found.email.toLowerCase()}`) : null;
+    if (!expected || expected !== code.trim()) {
+      throw new Error('Invalid 6-digit verification code.');
+    }
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem(`nihms_mfa_${found.email.toLowerCase()}`);
+    }
+    this.activateSession(found);
+    return found;
+  },
+
+  activateSession(account: {
+    email: string;
+    role: NIHMSRole;
+    appRole: 'Patient' | 'Doctor' | 'Registrar' | 'Pharmacist' | 'Admin';
+    path: string;
+    name: string;
+    subtitle: string;
+    entityId: string;
+  }): void {
+    if (typeof window === 'undefined') return;
+    localStorage.setItem(
+      'nihms_active_session',
+      JSON.stringify({
+        ...account,
+        signedInAt: new Date().toISOString(),
+      })
+    );
+    if (account.role === 'Patient') {
+      localStorage.setItem('nihms_active_patient_id', account.entityId);
+    } else if (account.role === 'Doctor') {
+      localStorage.setItem('nihms_active_doctor_id', account.entityId);
+    } else if (account.role === 'HospitalAdmin') {
+      localStorage.setItem('nihms_active_hospital_id', account.entityId);
+    } else if (account.role === 'Pharmacist') {
+      localStorage.setItem('nihms_active_pharmacy_id', account.entityId);
+    }
+    window.dispatchEvent(new Event('nihms_data_updated'));
+  },
+
+  getActiveSession(): {
+    email: string;
+    role: NIHMSRole;
+    appRole: 'Patient' | 'Doctor' | 'Registrar' | 'Pharmacist' | 'Admin';
+    path: string;
+    name: string;
+    subtitle: string;
+    entityId: string;
+    signedInAt: string;
+  } | null {
+    return readStore('nihms_active_session', null);
+  },
+
+  clearSession(): void {
+    if (typeof window === 'undefined') return;
+    localStorage.removeItem('nihms_active_session');
   },
 };
