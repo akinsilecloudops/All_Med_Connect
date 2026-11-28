@@ -1,0 +1,68 @@
+# ============================================================
+# Root
+# ============================================================
+node_modules/
+.env
+.env.local
+.env.*.local
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+
+# ============================================================
+# Next.js (web/)
+# ============================================================
+web/.next/
+web/out/
+web/build/
+web/dist/
+web/.vercel/
+web/node_modules/
+/web/next-env.d.ts
+
+# ============================================================
+# React Native / Expo (mobile/)
+# ============================================================
+/mobile/node_modules/
+/mobile/.expo/
+/mobile/dist/
+/mobile/build/
+/mobile/android/
+/mobile/ios/
+/mobile/.expo-shared/
+/mobile/*.jks
+/mobile/*.p8
+/mobile/*.p12
+/mobile/*.key
+/mobile/*.mobileprovision
+/mobile/*.orig.*
+/mobile/web-build/
+
+# ============================================================
+# Supabase
+# ============================================================
+/supabase/.branches/
+/supabase/.temp/
+
+# ============================================================
+# IDE / Editor
+# ============================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ============================================================
+# OS generated
+# ============================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
