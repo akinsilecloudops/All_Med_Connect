@@ -4,14 +4,14 @@ import { BrandingProvider } from '../lib/context/BrandingContext';
 
 export const metadata: Metadata = {
   title: {
-    default: 'National Integrated Healthcare Management System (NIHMS) — MVP v1.0',
-    template: '%s | NIHMS Nigeria',
+    default: 'ALL-Med Connect | Connected Healthcare',
+    template: '%s | ALL-Med Connect',
   },
   description:
-    'National Integrated Healthcare Management System (NIHMS) connects patients, hospitals, doctors, pharmacies, and licensed financial partners across Nigeria with longitudinal EMR, 1:N biometric emergency identification, hospital resource matching, digital prescriptions, and emergency healthcare reserves.',
+    'ALL-Med Connect connects patients, hospitals, doctors, and pharmacies across Nigeria with shared medical records, emergency hospital discovery, digital prescriptions, and traceable medicine dispensing.',
   keywords: [
-    'National Integrated Healthcare Management System',
-    'NIHMS Nigeria',
+    'ALL-Med Connect',
+    'Healthcare Nigeria',
     'Longitudinal EMR Nigeria',
     'Biometric Emergency Patient Identification',
     'Hospital Discovery & Clinical Resource Matching',
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     'Emergency Healthcare Reserve',
   ],
   openGraph: {
-    siteName: 'National Integrated Healthcare Management System (NIHMS)',
+    siteName: 'ALL-Med Connect',
     type: 'website',
   },
 };

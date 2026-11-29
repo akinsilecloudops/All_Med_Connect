@@ -23,8 +23,8 @@ const plans = [
 ];
 
 const faqs = [
-  ['Is NIHMS free for patients?', 'Yes. Registering and using your health record is free. Institutions join through agreements.'],
-  ['Does NIHMS hold my emergency fund?', 'No. Funds are held by a licensed financial partner. NIHMS only shows balances and coordinates approved payments.'],
+  ['Is ALL-Med Connect free for patients?', 'Yes. Registering and using your health record is free. Institutions join through agreements.'],
+  ['Does ALL-Med Connect hold my emergency fund?', 'No. Funds are held by a licensed financial partner. ALL-Med Connect only shows balances and coordinates approved payments.'],
   ['Will emergency treatment wait for the fund or a fingerprint?', 'Never. Emergency care starts immediately regardless of fingerprint results, connectivity, fund balance or family response.'],
   ['Can administrators read my medical notes?', 'No. Platform administrators verify institutions and review access logs, but do not get access to clinical records.'],
   ['Who can see my records at another hospital?', 'Only verified doctors, and only if you allow cross-hospital sharing. You can change this at any time.'],

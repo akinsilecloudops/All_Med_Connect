@@ -13,9 +13,9 @@ const modules = [
   { icon: Stethoscope, title: 'Doctor workspace', text: 'Verified doctors see history and document care.', points: ['Licence checked before access', 'Consultations, diagnoses, referrals', 'Every entry shows who wrote it'] },
   { icon: Building2, title: 'Hospital management', text: 'Hospitals manage their profile and live capacity.', points: ['ICU, emergency and general beds', 'Equipment: working, unavailable or unconfirmed', 'Specialist roster'] },
   { icon: Search, title: 'Hospital discovery', text: 'Patients find the hospital that can actually help.', points: ['Search by place, specialist, equipment, beds', 'See how recent the information is', 'Request a visit in one click'] },
-  { icon: Pill, title: 'Digital prescriptions', text: 'From the doctor to the pharmacy, with a full trail.', points: ['Prescriptions linked to the record', 'Registered pharmacies only', 'Partial and full dispensing tracked'] },
+  { icon: Pill, title: 'Digital prescriptions & medicine traceability', text: 'From the doctor to the pharmacy, with a batch-level trail.', points: ['Prescriptions linked to the patient record', 'Stock tracked by product, supplier, batch and expiry', 'Barcode checks, alerts, and batch-level dispense history'] },
   { icon: ShieldCheck, title: 'Security & privacy', text: 'Access matches role and consent.', points: ['Role-based permissions', 'Encryption and audit logs', 'Admins cannot read clinical notes'] },
-  { icon: Wallet, title: 'Emergency fund', text: 'Financial readiness for unexpected care.', points: ['Held by a licensed partner, not NIHMS', 'Set a savings goal', 'Approve hospital payment requests'] },
+  { icon: Wallet, title: 'Emergency fund', text: 'Financial readiness for unexpected care.', points: ['Held by a licensed partner, not ALL-Med Connect', 'Set a savings goal', 'Approve hospital payment requests'] },
   { icon: PhoneCall, title: 'Contacts & consent', text: 'Reach the right person when you cannot decide.', points: ['Emergency contacts, kin, guardians, representatives', 'SMS, call, app or email', 'Consent decisions recorded'] },
 ];
 
@@ -25,7 +25,7 @@ export default function FeaturesPage() {
       <PublicNavbar />
       <PageHero
         eyebrow="Features"
-        title="Ten modules, one connected system"
+        title="Connected care, one shared system"
         text="Everything works together: a patient’s record, the hospital’s capacity, the doctor’s notes and the pharmacy’s dispensing."
         image="/images/hero-features.jpg"
       />
@@ -58,7 +58,7 @@ export default function FeaturesPage() {
             {[
               ['Emergency care comes first', 'Treatment never waits for a fingerprint match, an internet connection, fund balance or a reply from family.'],
               ['Consent is respected', 'Contacts and legal representatives are kept distinct. Only someone with legal authority can consent for you.'],
-              ['Your money stays with licensed partners', 'NIHMS never holds deposits. Emergency funds sit with a licensed financial institution.'],
+      ['Your money stays with licensed partners', 'ALL-Med Connect never holds deposits. Emergency funds sit with a licensed financial institution.'],
             ].map(([t, d]) => (
               <div key={t} className="rounded-2xl bg-[#F6F8FA] p-6">
                 <h3 className="font-semibold">{t}</h3>

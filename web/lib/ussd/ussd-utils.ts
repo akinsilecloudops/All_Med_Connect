@@ -1,4 +1,4 @@
-// MODINSCLINIC Serverless USSD & 911-Like Ambulance Dispatch Engine Utilities
+// ALL-Med Connect Serverless USSD & 911-Like Ambulance Dispatch Engine Utilities
 // Implements GSM 03.38 160-char framing, '0'/'00' stack navigation, PIN authentication,
 // patient session isolation, USSD patient onboarding, AI Clerking, Ambulance CAD,
 // and Multilingual localization (English, Yorùbá, Hausa, Igbo).
@@ -451,7 +451,7 @@ export const USSD_I18N: Record<
 > = {
   en: {
     rootMenu:
-      'MODINSCLINIC USSD\n1. 911 Emergency SOS\n2. Patient Onboard\n3. Patient Login(PIN)\n4. AI Clerking\n5. Ambulance Mgmt\n6. Clinics/Referrals\n7. Lang/Ede/Harshe',
+      'ALL-Med Connect USSD\n1. 911 Emergency SOS\n2. Patient Onboard\n3. Patient Login(PIN)\n4. AI Clerking\n5. Ambulance Mgmt\n6. Clinics/Referrals\n7. Lang/Ede/Harshe',
     langMenu:
       'LANGUAGE / EDE / HARSHE / ASUSU:\n1. English\n2. Yoruba (Ede Yoruba)\n3. Hausa (Harshen Hausa)\n4. Igbo (Asusu Igbo)\n00. Main Menu',
     langUpdated: (langLabel) =>
@@ -549,7 +549,7 @@ export const USSD_I18N: Record<
 
   yo: {
     rootMenu:
-      'MODINSCLINIC USSD\n1. Pajawiri 911 SOS\n2. Iforukosile Titun\n3. Wole Alaisan(PIN)\n4. Ayewo Aarun AI\n5. Isakoso Ambulance\n6. Ile-Iwosan/Oogun\n7. Yi Ede Pada',
+      'ALL-Med Connect USSD\n1. Pajawiri 911 SOS\n2. Iforukosile Titun\n3. Wole Alaisan(PIN)\n4. Ayewo Aarun AI\n5. Isakoso Ambulance\n6. Ile-Iwosan/Oogun\n7. Yi Ede Pada',
     langMenu:
       'YAN EDE RE (LANGUAGE):\n1. English\n2. Yoruba\n3. Hausa\n4. Igbo\n00. Oju-ewe Akoko',
     langUpdated: (langLabel) =>
@@ -647,7 +647,7 @@ export const USSD_I18N: Record<
 
   ha: {
     rootMenu:
-      'MODINSCLINIC USSD\n1. Gaggawa 911 SOS\n2. Rijistar Mara Lafiya\n3. Shiga da PIN\n4. Binciken AI Triage\n5. Motar Ambulance\n6. Asibiti da Magani\n7. Sauya Harshe',
+      'ALL-Med Connect USSD\n1. Gaggawa 911 SOS\n2. Rijistar Mara Lafiya\n3. Shiga da PIN\n4. Binciken AI Triage\n5. Motar Ambulance\n6. Asibiti da Magani\n7. Sauya Harshe',
     langMenu:
       'ZABI HARSHE (LANGUAGE):\n1. English\n2. Yoruba\n3. Hausa\n4. Igbo\n00. Babban Menu',
     langUpdated: (langLabel) =>
@@ -745,7 +745,7 @@ export const USSD_I18N: Record<
 
   ig: {
     rootMenu:
-      'MODINSCLINIC USSD\n1. Mberede 911 SOS\n2. Debanye Aha Ohuru\n3. Banye Onye Oria(PIN)\n4. Nyocha Oria AI\n5. Ugboala Ambulance\n6. Uloogwu & Ogwu\n7. Gbanwee Asusu',
+      'ALL-Med Connect USSD\n1. Mberede 911 SOS\n2. Debanye Aha Ohuru\n3. Banye Onye Oria(PIN)\n4. Nyocha Oria AI\n5. Ugboala Ambulance\n6. Uloogwu & Ogwu\n7. Gbanwee Asusu',
     langMenu:
       'HORO ASUSU GI (LANGUAGE):\n1. English\n2. Yoruba\n3. Hausa\n4. Igbo\n00. Isi Menu',
     langUpdated: (langLabel) =>

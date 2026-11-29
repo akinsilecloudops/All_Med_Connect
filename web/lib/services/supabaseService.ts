@@ -1,4 +1,4 @@
-// MODINSClinic Supabase Real-Time Backend Service Integration
+// ALL-Med Connect Supabase Real-Time Backend Service Integration
 
 import { createClient } from '@supabase/supabase-js';
 import {
@@ -1473,7 +1473,7 @@ export const SupabaseClinicalService = {
             </table>
             <p>Our coordinators will review your request and confirm doctor availability shortly. You will receive an email once it is approved.</p>
             <hr style="border: 0; border-top: 1px solid #eee; margin-top: 20px;" />
-            <p style="font-size: 12px; color: #777;">This is a system transactional email from MODINSClinic Hospital Management System.</p>
+            <p style="font-size: 12px; color: #777;">This is a system transactional email from ALL-Med Connect Hospital Management System.</p>
           </div>`
       );
     }
@@ -1571,7 +1571,7 @@ export const SupabaseClinicalService = {
               ${videoHtml}
               <p>Please log in to your dashboard to reschedule, cancel, or join the meeting if virtual.</p>
               <hr style="border: 0; border-top: 1px solid #eee; margin-top: 20px;" />
-              <p style="font-size: 12px; color: #777;">This is a system transactional email from MODINSClinic Hospital Management System.</p>
+              <p style="font-size: 12px; color: #777;">This is a system transactional email from ALL-Med Connect Hospital Management System.</p>
             </div>`
         );
       }
@@ -1600,7 +1600,7 @@ export const SupabaseClinicalService = {
               </table>
               ${mapped.type === 'virtual' && mapped.videoRoomUrl ? `<p><a href="${mapped.videoRoomUrl}" style="background-color: #4f46e5; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;">Start Call Console</a></p>` : ''}
               <hr style="border: 0; border-top: 1px solid #eee; margin-top: 20px;" />
-              <p style="font-size: 12px; color: #777;">This is an automated provider notification from MODINSClinic.</p>
+              <p style="font-size: 12px; color: #777;">This is an automated provider notification from ALL-Med Connect.</p>
             </div>`
         );
       }

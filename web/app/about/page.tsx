@@ -21,7 +21,7 @@ const phases = [
   ['Hospitals', 'Verified hospitals, staff, equipment and beds.'],
   ['Discovery', 'Search and matching by specialist, equipment and capacity.'],
   ['Emergency support', 'Fingerprint identification and emergency contacts.'],
-  ['Pharmacy', 'Digital prescriptions and dispensing records.'],
+  ['Pharmacy', 'Digital prescriptions, batch-level inventory, medicine checks and dispensing records.'],
   ['Financial & consent', 'Emergency fund integration and consent coordination.'],
   ['Integration & testing', 'End-to-end testing and readiness for launch.'],
 ];
@@ -39,14 +39,14 @@ export default function AboutPage() {
     <div className="min-h-screen bg-[#F6F8FA] text-[#0F1B2D]">
       <PublicNavbar />
       <PageHero
-        eyebrow="About NIHMS"
+        eyebrow="About ALL-Med Connect"
         title="Connecting Nigeria’s healthcare, one record at a time"
-        text="NIHMS is a privately operated platform that links accredited hospitals, doctors, pharmacies and licensed financial partners, so care continues wherever a patient goes."
+        text="ALL-Med Connect links accredited hospitals, doctors, pharmacies and licensed financial partners, so care continues wherever a patient goes."
         image="/images/hero-about.jpg"
       />
 
       <section className="mx-auto max-w-6xl px-5 py-20">
-        <SectionHead title="Why we exist" text="Today, a patient’s history is scattered across paper files and separate systems. In an emergency, that costs time. NIHMS brings it together so the right information reaches the right person fast." />
+        <SectionHead title="Why we exist" text="Today, a patient’s history is scattered across paper files and separate systems. In an emergency, that costs time. ALL-Med Connect brings it together so the right information reaches the right person fast." />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {values.map(({ icon: Icon, title, text }) => (
             <div key={title} className="rounded-2xl border border-[#E3E8EF] bg-white p-6">

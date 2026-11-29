@@ -15,7 +15,7 @@ const COLS = [
   {
     title: 'Company',
     links: [
-      { href: '/about', label: 'About NIHMS' },
+      { href: '/about', label: 'About ALL-Med Connect' },
       { href: '/about#governance', label: 'Privacy & governance' },
       { href: '/contact', label: 'Partner with us' },
       { href: '/contact', label: 'Contact' },
@@ -40,7 +40,7 @@ export default function PublicFooter() {
           <div className="md:col-span-2">
             <Link href="/" className="flex items-center gap-2.5 text-white">
               <ClinicalBrandMark />
-              <span className="text-base font-semibold">NIHMS Nigeria</span>
+              <span className="text-base font-semibold">ALL-Med Connect</span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed">
               One connected health record for patients, hospitals, doctors and pharmacies across Nigeria.
@@ -65,7 +65,7 @@ export default function PublicFooter() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs sm:flex-row">
-          <span>© {new Date().getFullYear()} National Integrated Healthcare Management System. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} ALL-Med Connect. All rights reserved.</span>
           <span>Protected health information · Built to meet the Nigeria Data Protection Act</span>
         </div>
       </div>

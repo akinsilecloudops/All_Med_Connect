@@ -76,9 +76,7 @@ export default function HospitalPortal() {
         right={
           <div className="flex items-center gap-2">
             <Badge tone={h.verificationStatus === 'Verified' ? 'good' : 'warn'}>{h.verificationStatus}</Badge>
-            <select className={`${inputCls} w-auto`} value={h.id} onChange={(e) => setHid(e.target.value)}>
-              {hospitals.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
-            </select>
+            <span className="rounded-lg border border-[#D5DCE5] bg-white px-3 py-2 text-xs font-medium text-[#3A4859]">Your hospital workspace</span>
           </div>
         }
       />

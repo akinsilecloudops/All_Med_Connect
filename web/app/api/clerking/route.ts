@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
     }
 
     try {
-      const prompt = `You are an expert clinical triage and medical clerking AI assistant at MODINSCLINIC.
+      const prompt = `You are an expert clinical triage and medical clerking AI assistant at ALL-Med Connect.
 Analyze the following patient symptom intake and return raw valid JSON with keys:
 - triagePriority: one of "Routine", "Urgent", or "Emergent"
 - aiSummary: concise 2-sentence clinical intake summary for the attending physician

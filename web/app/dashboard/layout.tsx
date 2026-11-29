@@ -62,7 +62,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <Link href="/" className="flex items-center gap-2.5">
               <ClinicalBrandMark className="h-8 w-8" />
               <span className="leading-tight">
-                <span className="block text-sm font-semibold text-[#0F1B2D]">NIHMS Nigeria</span>
+                <span className="block text-sm font-semibold text-[#0F1B2D]">ALL-Med Connect</span>
                 <span className="block text-[11px] text-[#5B6B7F]">Integrated Care Network</span>
               </span>
             </Link>

@@ -16,6 +16,9 @@ export default function ContactPage() {
   const [license, setLicense] = useState('');
   const [city, setCity] = useState('Lagos');
   const [phone, setPhone] = useState('+234 803 000 0000');
+  const [latitude, setLatitude] = useState('');
+  const [longitude, setLongitude] = useState('');
+  const [locationError, setLocationError] = useState('');
   const [kind, setKind] = useState<'Hospital' | 'Pharmacy' | 'Doctor' | 'Financial partner'>('Hospital');
 
   const submit = (e: FormEvent) => {
@@ -32,6 +35,7 @@ export default function ContactPage() {
         emergencyPhone: phone,
         email: email.trim(),
         specialties: ['General Medicine', 'Emergency Medicine'],
+        coordinates: { lat: Number(latitude), lng: Number(longitude) },
       });
     } else if (kind === 'Pharmacy') {
       const list = NIHMSService.getPharmacies();
@@ -136,6 +140,17 @@ export default function ContactPage() {
               <Field label="Phone">
                 <input className={inputCls} value={phone} onChange={(e) => setPhone(e.target.value)} required />
               </Field>
+              {kind === 'Hospital' && <div className="rounded-xl border border-[#CBE8EE] bg-[#EAF5F8] p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div><div className="text-sm font-semibold">Hospital location</div><div className="text-xs text-[#5B6B7F]">Pin the facility location so nearby patients can find it.</div></div>
+                  <button type="button" className={btnGhost} onClick={() => { setLocationError(''); if (!navigator.geolocation) { setLocationError('Location is not supported by this browser. Enter coordinates below.'); return; } navigator.geolocation.getCurrentPosition(({ coords }) => { setLatitude(coords.latitude.toFixed(6)); setLongitude(coords.longitude.toFixed(6)); }, () => setLocationError('Could not access your location. Enter the facility coordinates manually.'), { enableHighAccuracy: true, timeout: 12000 }); }}><span className="mr-2">⌖</span>Use current location</button>
+                </div>
+                {locationError && <p className="mt-2 text-xs text-[#A9222B]">{locationError}</p>}
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  <Field label="Latitude"><input type="number" step="any" min="-90" max="90" className={inputCls} value={latitude} onChange={(e) => setLatitude(e.target.value)} required={kind === 'Hospital'} placeholder="e.g. 6.5244" /></Field>
+                  <Field label="Longitude"><input type="number" step="any" min="-180" max="180" className={inputCls} value={longitude} onChange={(e) => setLongitude(e.target.value)} required={kind === 'Hospital'} placeholder="e.g. 3.3792" /></Field>
+                </div>
+              </div>}
               <button type="submit" className={`${btnPrimary} w-full`}>Submit registration</button>
             </form>
           )}

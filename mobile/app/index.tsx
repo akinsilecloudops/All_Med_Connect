@@ -10,7 +10,7 @@ export default function NIHMSPatientMobileApp() {
     <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
       <View style={styles.header}>
         <Text style={styles.badge}>PRD Section 8.1 & 11 · React Native Patient App</Text>
-        <Text style={styles.headerTitle}>NIHMS Nigeria Mobile</Text>
+          <Text style={styles.headerTitle}>ALL-Med Connect</Text>
         <Text style={styles.headerSub}>
           Patient: Chinedu Okafor · ID: NIHMS-NG-2026-00142 · Blood: O+ (Verified)
         </Text>

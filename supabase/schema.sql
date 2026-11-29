@@ -356,6 +356,145 @@ CREATE TABLE IF NOT EXISTS inventory_batches (
   UNIQUE(item_id, batch_number)
 );
 
+-- ALL-Med Connect pharmacy inventory and medicines traceability.
+CREATE TABLE IF NOT EXISTS allmed_pharmacy_products (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  pharmacy_id TEXT NOT NULL,
+  product_name TEXT NOT NULL,
+  brand_name TEXT NOT NULL,
+  generic_name TEXT NOT NULL,
+  strength TEXT NOT NULL,
+  dosage_form TEXT NOT NULL,
+  product_identifier TEXT NOT NULL,
+  barcode TEXT NOT NULL,
+  regulatory_registration_number TEXT NOT NULL,
+  manufacturer_name TEXT NOT NULL,
+  manufacturer_address TEXT,
+  country_of_manufacture TEXT,
+  manufacturing_registration TEXT,
+  authorised_contact TEXT,
+  importer_name TEXT,
+  import_country TEXT,
+  importer_authorisation TEXT,
+  import_documents TEXT[],
+  supplier_name TEXT,
+  unit_of_measure TEXT NOT NULL DEFAULT 'unit',
+  reorder_threshold INTEGER NOT NULL DEFAULT 10 CHECK (reorder_threshold >= 0),
+  unit_cost_naira NUMERIC(12,2) NOT NULL DEFAULT 0 CHECK (unit_cost_naira >= 0),
+  selling_price_naira NUMERIC(12,2) NOT NULL DEFAULT 0 CHECK (selling_price_naira >= 0),
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE (pharmacy_id, product_identifier),
+  UNIQUE (pharmacy_id, barcode)
+);
+
+CREATE TABLE IF NOT EXISTS allmed_pharmacy_medicine_batches (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  pharmacy_id TEXT NOT NULL,
+  product_id UUID NOT NULL REFERENCES allmed_pharmacy_products(id) ON DELETE CASCADE,
+  batch_number TEXT NOT NULL,
+  manufacturing_date DATE,
+  expiry_date DATE NOT NULL,
+  production_location TEXT,
+  quality_control_reference TEXT,
+  supplier_name TEXT,
+  importer_name TEXT,
+  import_documents TEXT[],
+  quantity_received INTEGER NOT NULL CHECK (quantity_received > 0),
+  quantity_remaining INTEGER NOT NULL CHECK (quantity_remaining >= 0 AND quantity_remaining <= quantity_received),
+  CHECK (manufacturing_date IS NULL OR manufacturing_date < expiry_date),
+  unit_cost_naira NUMERIC(12,2) NOT NULL DEFAULT 0 CHECK (unit_cost_naira >= 0),
+  verification_status TEXT NOT NULL DEFAULT 'unverified' CHECK (verification_status IN ('verified', 'unverified', 'flagged', 'expired', 'recalled', 'quarantined')),
+  verification_source TEXT,
+  authoritative_verification BOOLEAN NOT NULL DEFAULT FALSE,
+  received_by UUID REFERENCES profiles(id),
+  received_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE (pharmacy_id, product_id, batch_number)
+);
+
+CREATE INDEX IF NOT EXISTS allmed_batches_pharmacy_expiry_idx
+  ON allmed_pharmacy_medicine_batches (pharmacy_id, expiry_date, verification_status);
+
+CREATE TABLE IF NOT EXISTS allmed_medicine_traceability_events (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  pharmacy_id TEXT NOT NULL,
+  product_id UUID REFERENCES allmed_pharmacy_products(id),
+  batch_id UUID REFERENCES allmed_pharmacy_medicine_batches(id),
+  prescription_id UUID REFERENCES prescriptions(id),
+  patient_id UUID REFERENCES patients(id),
+  patient_number TEXT,
+  event_type TEXT NOT NULL CHECK (event_type IN ('stock_received', 'barcode_checked', 'dispensing_blocked', 'dispensed', 'stock_adjusted', 'quarantined', 'returned', 'expired', 'recalled')),
+  quantity INTEGER NOT NULL DEFAULT 0,
+  actor_id UUID REFERENCES profiles(id),
+  actor_name TEXT NOT NULL,
+  verification_result TEXT CHECK (verification_result IN ('verified', 'unverified', 'flagged', 'expired', 'recalled', 'quarantined', 'stock_updated')),
+  verification_source TEXT,
+  authoritative_source BOOLEAN NOT NULL DEFAULT FALSE,
+  details JSONB NOT NULL DEFAULT '{}'::JSONB,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS allmed_traceability_pharmacy_time_idx
+  ON allmed_medicine_traceability_events (pharmacy_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS allmed_traceability_patient_idx
+  ON allmed_medicine_traceability_events (patient_id, created_at DESC)
+  WHERE patient_id IS NOT NULL;
+
+COMMENT ON TABLE allmed_medicine_traceability_events IS
+  'Append-only medicine receipt, verification, blocked attempt, and dispensing history. A barcode match alone is not proof of authenticity.';
+
+CREATE OR REPLACE FUNCTION allmed_dispense_verified_batch(
+  p_pharmacy_id TEXT,
+  p_batch_id UUID,
+  p_prescription_id UUID,
+  p_patient_id UUID,
+  p_patient_number TEXT,
+  p_medicine_name TEXT,
+  p_quantity INTEGER,
+  p_actor_id UUID,
+  p_actor_name TEXT
+) RETURNS UUID LANGUAGE plpgsql AS $$
+DECLARE
+  selected_batch allmed_pharmacy_medicine_batches%ROWTYPE;
+  selected_product allmed_pharmacy_products%ROWTYPE;
+  event_id UUID;
+BEGIN
+  IF p_quantity <= 0 THEN RAISE EXCEPTION 'Dispense quantity must be positive'; END IF;
+
+  SELECT b.* INTO selected_batch
+  FROM allmed_pharmacy_medicine_batches b
+  WHERE b.id = p_batch_id AND b.pharmacy_id = p_pharmacy_id
+  FOR UPDATE;
+  IF NOT FOUND THEN RAISE EXCEPTION 'Batch does not belong to this pharmacy'; END IF;
+
+  SELECT p.* INTO selected_product FROM allmed_pharmacy_products p WHERE p.id = selected_batch.product_id;
+  IF lower(selected_product.product_name) <> lower(p_medicine_name) THEN RAISE EXCEPTION 'Batch product does not match prescription'; END IF;
+  IF selected_batch.verification_status <> 'verified' OR NOT selected_batch.authoritative_verification THEN
+    RAISE EXCEPTION 'Dispensing blocked: batch lacks authoritative verification';
+  END IF;
+  IF selected_batch.expiry_date < CURRENT_DATE THEN RAISE EXCEPTION 'Dispensing blocked: batch is expired'; END IF;
+  IF selected_batch.quantity_remaining < p_quantity THEN RAISE EXCEPTION 'Dispensing blocked: insufficient batch stock'; END IF;
+
+  UPDATE allmed_pharmacy_medicine_batches
+  SET quantity_remaining = quantity_remaining - p_quantity
+  WHERE id = p_batch_id;
+
+  INSERT INTO allmed_medicine_traceability_events (
+    pharmacy_id, product_id, batch_id, prescription_id, patient_id, patient_number,
+    event_type, quantity, actor_id, actor_name, verification_result,
+    verification_source, authoritative_source, details
+  ) VALUES (
+    p_pharmacy_id, selected_product.id, selected_batch.id, p_prescription_id, p_patient_id, p_patient_number,
+    'dispensed', p_quantity, p_actor_id, p_actor_name, 'verified',
+    selected_batch.verification_source, TRUE,
+    jsonb_build_object('medicine_name', selected_product.product_name, 'batch_number', selected_batch.batch_number, 'expiry_date', selected_batch.expiry_date)
+  ) RETURNING id INTO event_id;
+  RETURN event_id;
+END;
+$$;
+
 CREATE TABLE IF NOT EXISTS vendors (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   name TEXT NOT NULL,
@@ -1759,6 +1898,8 @@ CREATE TABLE IF NOT EXISTS nihms_hospitals (
   city TEXT NOT NULL,
   lga TEXT,
   address TEXT NOT NULL,
+  latitude DOUBLE PRECISION,
+  longitude DOUBLE PRECISION,
   phone TEXT NOT NULL,
   emergency_phone TEXT,
   email TEXT,
@@ -1768,6 +1909,64 @@ CREATE TABLE IF NOT EXISTS nihms_hospitals (
   beds JSONB NOT NULL DEFAULT '{}',      -- FR-054: General, Emergency, ICU beds + freshness timestamp
   last_resource_update TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
+ALTER TABLE nihms_hospitals ADD COLUMN IF NOT EXISTS latitude DOUBLE PRECISION;
+ALTER TABLE nihms_hospitals ADD COLUMN IF NOT EXISTS longitude DOUBLE PRECISION;
+
+-- A facility has its own designated administrator. Additional staff access can
+-- be granted later without sharing the hospital owner's credentials.
+CREATE TABLE IF NOT EXISTS nihms_hospital_admin_memberships (
+  hospital_id TEXT NOT NULL REFERENCES nihms_hospitals(id) ON DELETE CASCADE,
+  profile_id UUID NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+  is_primary_admin BOOLEAN NOT NULL DEFAULT FALSE,
+  status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('pending', 'active', 'suspended')),
+  invited_by UUID REFERENCES profiles(id),
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (hospital_id, profile_id)
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS nihms_one_primary_admin_per_hospital
+  ON nihms_hospital_admin_memberships (hospital_id)
+  WHERE is_primary_admin = TRUE AND status = 'active';
+
+CREATE INDEX IF NOT EXISTS nihms_hospitals_coordinates_idx
+  ON nihms_hospitals (latitude, longitude);
+
+CREATE OR REPLACE FUNCTION link_hospital_primary_admin_from_profile()
+RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+BEGIN
+  IF NEW.role IN ('HospitalAdmin', 'HospitalOwner', 'Registrar') THEN
+    INSERT INTO nihms_hospital_admin_memberships (hospital_id, profile_id, is_primary_admin, status)
+    SELECT h.id, NEW.id, TRUE, 'active'
+    FROM nihms_hospitals h
+    WHERE lower(h.email) = lower(NEW.email)
+    ON CONFLICT (hospital_id, profile_id) DO NOTHING;
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS profiles_link_hospital_primary_admin ON profiles;
+CREATE TRIGGER profiles_link_hospital_primary_admin
+  AFTER INSERT OR UPDATE OF email, role ON profiles
+  FOR EACH ROW EXECUTE FUNCTION link_hospital_primary_admin_from_profile();
+
+CREATE OR REPLACE FUNCTION link_hospital_admin_from_facility()
+RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+BEGIN
+  INSERT INTO nihms_hospital_admin_memberships (hospital_id, profile_id, is_primary_admin, status)
+  SELECT NEW.id, p.id, TRUE, 'active'
+  FROM profiles p
+  WHERE lower(p.email) = lower(NEW.email)
+    AND p.role IN ('HospitalAdmin', 'HospitalOwner', 'Registrar')
+  ON CONFLICT (hospital_id, profile_id) DO NOTHING;
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS hospitals_link_primary_admin ON nihms_hospitals;
+CREATE TRIGGER hospitals_link_primary_admin
+  AFTER INSERT OR UPDATE OF email ON nihms_hospitals
+  FOR EACH ROW EXECUTE FUNCTION link_hospital_admin_from_facility();
 
 CREATE TABLE IF NOT EXISTS nihms_emergency_reserves (
   patient_id UUID PRIMARY KEY REFERENCES patients(id) ON DELETE CASCADE,

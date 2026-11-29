@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { NIHMSService, NIHMSPatient, HospitalFacility, DesignatedContact } from '../../../lib/services/nihmsService';
 import { Card, Badge, Field, Stat, Tabs, PageHeader, Empty, Notice, useToast, inputCls, btnPrimary, btnGhost, fmtDate, fmtDateTime, naira } from '../../components/ui';
-import { MapPin, Clock, Fingerprint } from 'lucide-react';
+import { MapPin, Clock, Fingerprint, LocateFixed } from 'lucide-react';
 
 type Tab = 'overview' | 'records' | 'care' | 'prescriptions' | 'emergency';
 
@@ -30,6 +30,8 @@ export default function PatientPortal() {
   const [fEquip, setFEquip] = useState('All');
   const [fBed, setFBed] = useState('Any');
   const [booking, setBooking] = useState<HospitalFacility | null>(null);
+  const [myLocation, setMyLocation] = useState<{ lat: number; lng: number } | null>(null);
+  const [locating, setLocating] = useState(false);
   const [bookDate, setBookDate] = useState('2026-12-18');
   const [bookReason, setBookReason] = useState('');
 
@@ -56,6 +58,13 @@ export default function PatientPortal() {
   };
 
   // Hospital matching
+  const distanceFromMe = (h: HospitalFacility) => {
+    if (!myLocation) return h.distanceKm || 0;
+    const rad = (n: number) => n * Math.PI / 180;
+    const dLat = rad(h.coordinates.lat - myLocation.lat), dLng = rad(h.coordinates.lng - myLocation.lng);
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(myLocation.lat)) * Math.cos(rad(h.coordinates.lat)) * Math.sin(dLng / 2) ** 2;
+    return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  };
   const results = hospitals
     .map((h) => {
       const checks: { ok: boolean; unsure?: boolean }[] = [];
@@ -73,10 +82,10 @@ export default function PatientPortal() {
       let tier: 'full' | 'partial' | 'unsure' | 'none' = 'full';
       if (checks.length && passed.length < checks.length) tier = passed.length ? 'partial' : 'none';
       else if (passed.some((x) => x.unsure) || (!checks.length && h.beds.reliabilityStatus.startsWith('Unconfirmed'))) tier = 'unsure';
-      return { h, tier };
+      return { h, tier, distanceKm: distanceFromMe(h) };
     })
     .filter((r) => r.tier !== 'none')
-    .sort((a, b) => ['full', 'unsure', 'partial'].indexOf(a.tier) - ['full', 'unsure', 'partial'].indexOf(b.tier));
+    .sort((a, b) => ['full', 'unsure', 'partial'].indexOf(a.tier) - ['full', 'unsure', 'partial'].indexOf(b.tier) || a.distanceKm - b.distanceKm);
 
   const book = (e: React.FormEvent) => {
     e.preventDefault();
@@ -288,6 +297,11 @@ export default function PatientPortal() {
       {tab === 'care' && (
         <div className="space-y-5">
           <Notice tone="warn">In an emergency, go straight to the nearest emergency room. Do not wait to search.</Notice>
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#CBE8EE] bg-[#EAF5F8] p-4">
+            <div><div className="text-sm font-semibold">Sort care by your location</div><div className="text-xs text-[#5B6B7F]">Your location is used only in this session to calculate distance.</div></div>
+            <button className={btnGhost} disabled={locating} onClick={() => { if (!navigator.geolocation) return; setLocating(true); navigator.geolocation.getCurrentPosition(({ coords }) => { setMyLocation({ lat: coords.latitude, lng: coords.longitude }); setLocating(false); }, () => setLocating(false), { enableHighAccuracy: true, timeout: 12000 }); }}>{locating ? 'Locating…' : <><LocateFixed className="mr-2 inline h-4 w-4"/>Use my location</>}</button>
+            <a href="/emergency" className="text-sm font-semibold text-[#0A6474] hover:underline">Open public emergency directory →</a>
+          </div>
           <Card title="What do you need?">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <Field label="Location">
@@ -315,12 +329,12 @@ export default function PatientPortal() {
 
           <div className="grid gap-5 lg:grid-cols-2">
             {results.length === 0 && <Empty>No hospitals match. Try fewer filters.</Empty>}
-            {results.map(({ h, tier }) => (
+            {results.map(({ h, tier, distanceKm }) => (
               <Card key={h.id}>
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h3 className="font-semibold">{h.name}</h3>
-                    <p className="mt-0.5 flex items-center gap-1 text-sm text-[#5B6B7F]"><MapPin className="h-3.5 w-3.5" />{h.city}, {h.state} · {h.distanceKm} km</p>
+                    <p className="mt-0.5 flex items-center gap-1 text-sm text-[#5B6B7F]"><MapPin className="h-3.5 w-3.5" />{h.city}, {h.state} · {distanceKm.toFixed(1)} km</p>
                   </div>
                   {tierBadge[tier]}
                 </div>
@@ -388,6 +402,7 @@ export default function PatientPortal() {
                       </li>
                     ))}
                   </ul>
+                  {rx.dispensingHistory.length > 0 && <div className="mt-3 border-t border-[#EEF2F6] pt-3"><div className="text-xs font-semibold text-[#3A4859]">Dispensing and batch history</div><ul className="mt-1 space-y-1 text-xs text-[#5B6B7F]">{rx.dispensingHistory.map((entry) => <li key={entry.id}>{entry.quantityDispensed} × {entry.medicationName} · {entry.pharmacyName} · {entry.notes} · {fmtDateTime(entry.dispensedAt)}</li>)}</ul></div>}
                 </div>
               ))}
             </div>
@@ -420,7 +435,7 @@ export default function PatientPortal() {
             <Stat label="Paid to hospitals" value={naira(reserve.completedPaymentsNaira)} />
           </div>
 
-          <Card title="Emergency fund" subtitle={`Held by ${reserve.licensedPartnerName}. NIHMS never holds your money.`}>
+          <Card title="Emergency fund" subtitle={`Held by ${reserve.licensedPartnerName}. ALL-Med Connect never holds your money.`}>
             <form onSubmit={topUp} className="flex flex-wrap items-end gap-3">
               <Field label="Add money (₦)"><input type="number" className={inputCls} value={fund} onChange={(e) => setFund(e.target.value)} /></Field>
               <button className={btnPrimary}>Add to fund</button>

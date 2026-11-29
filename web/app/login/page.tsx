@@ -80,7 +80,7 @@ const ROLES: {
     nihmsRole: 'PlatformAdmin',
     path: '/dashboard/admin',
     title: 'Platform Governance Workspace',
-    samplePerson: 'NIHMS National Governance Officer',
+    samplePerson: 'ALL-Med Connect Platform Governance Officer',
     sampleEmail: 'governance@nihms.ng',
     text: 'Verify hospitals, doctors and pharmacies, and review emergency fingerprint access logs',
     icon: ShieldCheck,
@@ -279,7 +279,7 @@ export default function LoginPage() {
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5">
           <Link href="/" className="flex items-center gap-2.5 font-semibold">
             <ClinicalBrandMark />
-            <span>NIHMS Nigeria</span>
+            <span>ALL-Med Connect</span>
           </Link>
           <Link href="/" className="flex items-center gap-1.5 text-sm font-medium text-[#5B6B7F] hover:text-[#0F1B2D]">
             <ArrowLeft className="h-4 w-4" /> Back to website
@@ -475,7 +475,7 @@ export default function LoginPage() {
           <form onSubmit={register} className="mt-6 space-y-6 rounded-2xl border border-[#E3E8EF] bg-white p-6">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EEF2F6] pb-4">
               <div>
-                <h2 className="text-lg font-semibold">Create your NIHMS patient health ID</h2>
+                <h2 className="text-lg font-semibold">Create your ALL-Med Connect patient health ID</h2>
                 <p className="text-xs text-[#5B6B7F]">
                   Generates your unique <code className="font-mono">NIHMS-NG-2026-XXXXX</code> patient number and signs you in immediately.
                 </p>

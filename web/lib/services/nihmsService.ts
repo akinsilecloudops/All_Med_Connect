@@ -351,6 +351,71 @@ export interface RegisteredPharmacy {
   phone: string;
 }
 
+export type MedicineVerificationStatus = 'Verified' | 'Unverified' | 'Flagged' | 'Expired' | 'Recalled' | 'Quarantined';
+
+export interface PharmacyMedicineProduct {
+  id: string;
+  pharmacyId: string;
+  name: string;
+  brandName: string;
+  genericName: string;
+  strength: string;
+  dosageForm: string;
+  productIdentifier: string;
+  barcode: string;
+  regulatoryRegistrationNumber: string;
+  manufacturer: string;
+  manufacturerAddress: string;
+  countryOfManufacture: string;
+  manufacturingRegistration: string;
+  authorisedContact: string;
+  importerName?: string;
+  importCountry?: string;
+  importerAuthorisation?: string;
+  importDocuments?: string;
+  supplierName: string;
+  unitOfMeasure: string;
+  reorderThreshold: number;
+  unitCostNaira: number;
+  sellingPriceNaira: number;
+}
+
+export interface PharmacyMedicineBatch {
+  id: string;
+  pharmacyId: string;
+  productId: string;
+  batchNumber: string;
+  manufacturingDate: string;
+  expiryDate: string;
+  productionLocation: string;
+  qualityControlReference: string;
+  quantityReceived: number;
+  quantityRemaining: number;
+  receivedAt: string;
+  receivedBy: string;
+  supplierName: string;
+  unitCostNaira: number;
+  status: MedicineVerificationStatus;
+  registrySource: 'Synthetic demo registry';
+}
+
+export interface PharmacyMedicineEvent {
+  id: string;
+  pharmacyId: string;
+  productId?: string;
+  batchId?: string;
+  batchNumber?: string;
+  prescriptionId?: string;
+  patientId?: string;
+  patientNumber?: string;
+  type: 'Stock received' | 'Barcode checked' | 'Dispensed' | 'Stock adjusted' | 'Quarantined' | 'Returned' | 'Expired' | 'Recalled';
+  quantity: number;
+  actor: string;
+  result: MedicineVerificationStatus | 'Stock updated';
+  details: string;
+  createdAt: string;
+}
+
 export interface HospitalAppointmentRequest {
   id: string;
   requestNumber: string;
@@ -1873,6 +1938,18 @@ export const INITIAL_PHARMACIES: RegisteredPharmacy[] = [
   },
 ];
 
+export const INITIAL_PHARMACY_MEDICINES: PharmacyMedicineProduct[] = [
+  { id: 'med-met-01', pharmacyId: 'pharm-01', name: 'Metformin HCl 500mg Tablets', brandName: 'GlucoCare', genericName: 'Metformin hydrochloride', strength: '500mg', dosageForm: 'Tablet', productIdentifier: 'AM-MET-500-001', barcode: '8901234500012', regulatoryRegistrationNumber: 'NAFDAC 04-1234', manufacturer: 'Sample Pharma Industries Ltd.', manufacturerAddress: 'Ikeja Industrial Estate, Lagos, Nigeria', countryOfManufacture: 'Nigeria', manufacturingRegistration: 'NAFDAC-MFG-DEMO-001', authorisedContact: 'quality@example.invalid', supplierName: 'Lagos Medical Supplies (Demo)', unitOfMeasure: 'tablet', reorderThreshold: 25, unitCostNaira: 95, sellingPriceNaira: 140 },
+  { id: 'med-api-01', pharmacyId: 'pharm-01', name: 'Apixaban 5mg Film-Coated Tablets', brandName: 'Apixa', genericName: 'Apixaban', strength: '5mg', dosageForm: 'Film-coated tablet', productIdentifier: 'AM-API-005-001', barcode: '8901234500029', regulatoryRegistrationNumber: 'NAFDAC 04-5678', manufacturer: 'Sample Therapeutics (Demo)', manufacturerAddress: 'Lagos, Nigeria', countryOfManufacture: 'Nigeria', manufacturingRegistration: 'NAFDAC-MFG-DEMO-002', authorisedContact: 'safety@example.invalid', supplierName: 'Lagos Medical Supplies (Demo)', unitOfMeasure: 'tablet', reorderThreshold: 20, unitCostNaira: 680, sellingPriceNaira: 850 },
+  { id: 'med-hyd-02', pharmacyId: 'pharm-02', name: 'Hydroxyurea 500mg Capsules', brandName: 'HydroxyCare', genericName: 'Hydroxyurea', strength: '500mg', dosageForm: 'Capsule', productIdentifier: 'AM-HYD-500-002', barcode: '8901234500036', regulatoryRegistrationNumber: 'NAFDAC 04-9012', manufacturer: 'Sample Pharma Industries Ltd.', manufacturerAddress: 'Kano, Nigeria', countryOfManufacture: 'Nigeria', manufacturingRegistration: 'NAFDAC-MFG-DEMO-003', authorisedContact: 'quality@example.invalid', supplierName: 'Northern MedSupply (Demo)', unitOfMeasure: 'capsule', reorderThreshold: 15, unitCostNaira: 310, sellingPriceNaira: 420 },
+];
+
+export const INITIAL_PHARMACY_MEDICINE_BATCHES: PharmacyMedicineBatch[] = [
+  { id: 'batch-met-26a', pharmacyId: 'pharm-01', productId: 'med-met-01', batchNumber: 'MET26A-041', manufacturingDate: '2026-05-01', expiryDate: '2027-05-01', productionLocation: 'Ikeja, Lagos, Nigeria', qualityControlReference: 'QC-DEMO-2041', quantityReceived: 200, quantityRemaining: 140, receivedAt: '2026-11-10T09:00:00.000Z', receivedBy: 'Pharm. Toluwalase Adekunle', supplierName: 'Lagos Medical Supplies (Demo)', unitCostNaira: 95, status: 'Verified', registrySource: 'Synthetic demo registry' },
+  { id: 'batch-api-26b', pharmacyId: 'pharm-01', productId: 'med-api-01', batchNumber: 'API26B-118', manufacturingDate: '2026-07-01', expiryDate: '2027-07-01', productionLocation: 'Lagos, Nigeria', qualityControlReference: 'QC-DEMO-2118', quantityReceived: 60, quantityRemaining: 60, receivedAt: '2026-11-20T10:00:00.000Z', receivedBy: 'Pharm. Toluwalase Adekunle', supplierName: 'Lagos Medical Supplies (Demo)', unitCostNaira: 680, status: 'Verified', registrySource: 'Synthetic demo registry' },
+  { id: 'batch-hyd-26c', pharmacyId: 'pharm-02', productId: 'med-hyd-02', batchNumber: 'HYD26C-073', manufacturingDate: '2026-06-01', expiryDate: '2027-06-01', productionLocation: 'Kano, Nigeria', qualityControlReference: 'QC-DEMO-3073', quantityReceived: 45, quantityRemaining: 15, receivedAt: '2026-11-14T08:00:00.000Z', receivedBy: 'Pharm. Zainab Danbatta', supplierName: 'Northern MedSupply (Demo)', unitCostNaira: 310, status: 'Verified', registrySource: 'Synthetic demo registry' },
+];
+
 export const INITIAL_APPOINTMENT_REQUESTS: HospitalAppointmentRequest[] = [
   {
     id: 'req-701',
@@ -2047,6 +2124,7 @@ export const NIHMSService = {
     emergencyPhone: string;
     email: string;
     specialties: string[];
+    coordinates?: { lat: number; lng: number };
   }): HospitalFacility {
     const list = this.getHospitals();
     const newHosp: HospitalFacility = {
@@ -2063,7 +2141,7 @@ export const NIHMSService = {
       phone: app.phone,
       emergencyPhone: app.emergencyPhone,
       email: app.email,
-      coordinates: { lat: 6.5244, lng: 3.3792 },
+      coordinates: app.coordinates || { lat: 6.5244, lng: 3.3792 },
       distanceKm: 4.5,
       departments: ['Emergency Unit', 'Outpatient Department', ...app.specialties],
       specialties: app.specialties,
@@ -2299,6 +2377,7 @@ export const NIHMSService = {
     pharmacyName: string;
     pharmacistName: string;
     pcnLicense: string;
+    batchId: string;
     notes?: string;
   }): DigitalPrescription | null {
     const all = this.getPrescriptions();
@@ -2306,11 +2385,24 @@ export const NIHMSService = {
     if (idx === -1) return null;
 
     const rx = all[idx];
+    const item = rx.items.find((row) => row.medicationName === input.medicationName);
+    const batch = this.getPharmacyMedicineBatches(input.pharmacyId).find((row) => row.id === input.batchId);
+    const product = batch && this.getPharmacyMedicineProducts(input.pharmacyId).find((row) => row.id === batch.productId);
+    if (!item || !batch || !product || product.name.toLowerCase() !== input.medicationName.toLowerCase()) {
+      throw new Error('Choose a registered product batch that matches the prescription.');
+    }
+    if (batch.status !== 'Verified' || new Date(`${batch.expiryDate}T23:59:59`) < new Date()) {
+      this.recordPharmacyMedicineEvent({ pharmacyId: input.pharmacyId, productId: product.id, batchId: batch.id, batchNumber: batch.batchNumber, prescriptionId: rx.id, patientId: rx.patientId, patientNumber: rx.patientNumber, type: 'Barcode checked', quantity: 0, actor: input.pharmacistName, result: batch.status === 'Verified' ? 'Expired' : batch.status, details: 'Dispensing attempt blocked because batch is not verified and in date.' });
+      throw new Error('Dispensing blocked: this batch is unverified, expired, recalled, or flagged.');
+    }
+    const quantity = Math.min(item.quantityPrescribed - item.quantityDispensed, input.quantityToDispense);
+    if (quantity <= 0 || batch.quantityRemaining < quantity) throw new Error('The batch does not have enough available stock for this prescription quantity.');
+
     rx.items = rx.items.map((item) => {
       if (item.medicationName === input.medicationName) {
         return {
           ...item,
-          quantityDispensed: Math.min(item.quantityPrescribed, item.quantityDispensed + input.quantityToDispense),
+          quantityDispensed: Math.min(item.quantityPrescribed, item.quantityDispensed + quantity),
         };
       }
       return item;
@@ -2327,10 +2419,16 @@ export const NIHMSService = {
       pharmacistName: input.pharmacistName,
       pcnLicense: input.pcnLicense,
       medicationName: input.medicationName,
-      quantityDispensed: input.quantityToDispense,
+      quantityDispensed: quantity,
       dispensedAt: new Date().toISOString(),
-      notes: input.notes,
+      notes: `${input.notes || ''} Batch ${batch.batchNumber}; product ${product.productIdentifier}; verification ${batch.status} (synthetic demo registry).`.trim(),
     });
+
+    const batches = this.getPharmacyMedicineBatches();
+    const batchIndex = batches.findIndex((row) => row.id === batch.id);
+    batches[batchIndex] = { ...batches[batchIndex], quantityRemaining: batches[batchIndex].quantityRemaining - quantity };
+    writeStore('allmed_pharmacy_medicine_batches', batches);
+    this.recordPharmacyMedicineEvent({ pharmacyId: input.pharmacyId, productId: product.id, batchId: batch.id, batchNumber: batch.batchNumber, prescriptionId: rx.id, patientId: rx.patientId, patientNumber: rx.patientNumber, type: 'Dispensed', quantity, actor: input.pharmacistName, result: 'Verified', details: `Dispensed ${quantity} ${product.unitOfMeasure}(s) of ${product.name} from batch ${batch.batchNumber}.` });
 
     all[idx] = rx;
     writeStore('nihms_prescriptions', all);
@@ -2345,7 +2443,7 @@ export const NIHMSService = {
       targetResource: `${rx.prescriptionCode} — ${input.medicationName}`,
       lawfulBasis: 'Direct Clinical Care',
       isEmergencyOverride: false,
-      summary: `Dispensed ${input.quantityToDispense} units of ${input.medicationName} at ${input.pharmacyName} (${input.pcnLicense})`,
+      summary: `Dispensed ${quantity} units of ${input.medicationName}, batch ${batch.batchNumber} at ${input.pharmacyName} (${input.pcnLicense})`,
     });
     return rx;
   },
@@ -2467,6 +2565,118 @@ export const NIHMSService = {
 
   savePharmacies(list: RegisteredPharmacy[]): void {
     writeStore('nihms_pharmacies', list);
+  },
+
+  getPharmacyMedicineProducts(pharmacyId?: string): PharmacyMedicineProduct[] {
+    const rows = readStore<PharmacyMedicineProduct[]>('allmed_pharmacy_medicine_products', INITIAL_PHARMACY_MEDICINES);
+    return pharmacyId ? rows.filter((row) => row.pharmacyId === pharmacyId) : rows;
+  },
+
+  getPharmacyMedicineBatches(pharmacyId?: string): PharmacyMedicineBatch[] {
+    const rows = readStore<PharmacyMedicineBatch[]>('allmed_pharmacy_medicine_batches', INITIAL_PHARMACY_MEDICINE_BATCHES);
+    return pharmacyId ? rows.filter((row) => row.pharmacyId === pharmacyId) : rows;
+  },
+
+  getPharmacyMedicineEvents(pharmacyId?: string): PharmacyMedicineEvent[] {
+    const rows = readStore<PharmacyMedicineEvent[]>('allmed_pharmacy_medicine_events', []);
+    return pharmacyId ? rows.filter((row) => row.pharmacyId === pharmacyId) : rows;
+  },
+
+  recordPharmacyMedicineEvent(event: Omit<PharmacyMedicineEvent, 'id' | 'createdAt'>): PharmacyMedicineEvent {
+    const rows = this.getPharmacyMedicineEvents();
+    const created = { ...event, id: `med-event-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, createdAt: new Date().toISOString() };
+    rows.unshift(created);
+    writeStore('allmed_pharmacy_medicine_events', rows);
+    return created;
+  },
+
+  receivePharmacyMedicineStock(input: {
+    pharmacyId: string; product: Omit<PharmacyMedicineProduct, 'id' | 'pharmacyId'>;
+    batch: Omit<PharmacyMedicineBatch, 'id' | 'pharmacyId' | 'productId' | 'receivedAt' | 'receivedBy' | 'quantityRemaining' | 'status' | 'registrySource'>;
+    actor: string;
+  }): PharmacyMedicineBatch {
+    let products = this.getPharmacyMedicineProducts();
+    let product = products.find((row) => row.pharmacyId === input.pharmacyId && row.barcode === input.product.barcode);
+    if (product) {
+      products = products.map((row) => row.id === product!.id ? { ...row, ...input.product } : row);
+    } else {
+      product = { ...input.product, id: `med-${Date.now()}`, pharmacyId: input.pharmacyId };
+      products.unshift(product);
+    }
+    const currentBatches = this.getPharmacyMedicineBatches();
+    if (currentBatches.some((row) => row.pharmacyId === input.pharmacyId && row.productId === product!.id && row.batchNumber.toLowerCase() === input.batch.batchNumber.trim().toLowerCase())) {
+      throw new Error('That batch number is already recorded for this medicine at this pharmacy.');
+    }
+    writeStore('allmed_pharmacy_medicine_products', products);
+    const batch: PharmacyMedicineBatch = {
+      ...input.batch, id: `batch-${Date.now()}`, pharmacyId: input.pharmacyId, productId: product.id,
+      receivedAt: new Date().toISOString(), receivedBy: input.actor, quantityRemaining: input.batch.quantityReceived,
+      status: 'Unverified', registrySource: 'Synthetic demo registry',
+    };
+    const batches = currentBatches;
+    batches.unshift(batch);
+    writeStore('allmed_pharmacy_medicine_batches', batches);
+    this.recordPharmacyMedicineEvent({ pharmacyId: input.pharmacyId, productId: product.id, batchId: batch.id, batchNumber: batch.batchNumber, type: 'Stock received', quantity: batch.quantityReceived, actor: input.actor, result: 'Unverified', details: `Received batch ${batch.batchNumber}; verify product and batch records before dispensing.` });
+    return batch;
+  },
+
+  recordPharmacyBatchAction(input: {
+    pharmacyId: string; batchId: string; actor: string; action: 'Returned' | 'Quarantined' | 'Expired' | 'Recalled' | 'Stock adjusted';
+    quantityChange?: number; newStatus?: MedicineVerificationStatus; details: string;
+  }): PharmacyMedicineBatch {
+    const rows = this.getPharmacyMedicineBatches();
+    const index = rows.findIndex((row) => row.id === input.batchId && row.pharmacyId === input.pharmacyId);
+    if (index < 0) throw new Error('Batch not found for this pharmacy.');
+    const oldBatch = rows[index];
+    const nextQty = oldBatch.quantityRemaining + (input.quantityChange || 0);
+    if (nextQty < 0 || nextQty > oldBatch.quantityReceived) throw new Error('Stock adjustment is outside the available batch quantity.');
+    const status: MedicineVerificationStatus = input.newStatus || (['Quarantined', 'Expired', 'Recalled'].includes(input.action) ? input.action as MedicineVerificationStatus : oldBatch.status);
+    const updated = { ...oldBatch, quantityRemaining: nextQty, status };
+    rows[index] = updated;
+    writeStore('allmed_pharmacy_medicine_batches', rows);
+    this.recordPharmacyMedicineEvent({ pharmacyId: input.pharmacyId, productId: updated.productId, batchId: updated.id, batchNumber: updated.batchNumber, type: input.action, quantity: Math.abs(input.quantityChange || 0), actor: input.actor, result: status, details: input.details });
+    return updated;
+  },
+
+  verifyPharmacyMedicineIdentifier(pharmacyId: string, identifier: string, actor: string): {
+    product?: PharmacyMedicineProduct; batches: PharmacyMedicineBatch[]; status: MedicineVerificationStatus; checks: string[];
+  } {
+    const value = identifier.trim().toLowerCase();
+    const products = this.getPharmacyMedicineProducts(pharmacyId);
+    let product = products.find((row) => [row.barcode, row.productIdentifier].some((code) => code.toLowerCase() === value));
+    const allBatches = this.getPharmacyMedicineBatches(pharmacyId);
+    let matchedBatches = product ? allBatches.filter((batch) => batch.productId === product!.id) : [];
+    if (!product) {
+      const matchingBatch = allBatches.find((batch) => batch.batchNumber.toLowerCase() === value || batch.id.toLowerCase() === value);
+      if (matchingBatch) {
+        product = products.find((row) => row.id === matchingBatch.productId);
+        matchedBatches = [matchingBatch];
+      }
+    }
+
+    const checks: string[] = [];
+    let status: MedicineVerificationStatus = 'Unverified';
+    if (!product) checks.push('Product identifier is not in the demo registry.');
+    else {
+      checks.push('Product identifier matches the synthetic demo registry.');
+      checks.push(`Registration reference recorded: ${product.regulatoryRegistrationNumber}.`);
+      checks.push(`Manufacturer recorded: ${product.manufacturer}.`);
+      if (!matchedBatches.length) checks.push('No batch record was found for this product at this pharmacy.');
+      else {
+        const expiry = matchedBatches.some((batch) => new Date(`${batch.expiryDate}T23:59:59`) < new Date());
+        const recall = matchedBatches.some((batch) => batch.status === 'Recalled');
+        const flagged = matchedBatches.some((batch) => batch.status === 'Flagged');
+        const allKnown = matchedBatches.every((batch) => batch.status === 'Verified' || batch.status === 'Expired');
+        if (expiry) { status = 'Expired'; checks.push('The recorded expiry date has passed.'); }
+        else if (recall) { status = 'Recalled'; checks.push('The batch is marked recalled. Do not dispense.'); }
+        else if (flagged) { status = 'Flagged'; checks.push('A batch discrepancy is recorded. Do not dispense.'); }
+        else if (allKnown) { status = 'Verified'; checks.push('Batch number and expiry are present in the synthetic demo registry.'); }
+        else { status = 'Unverified'; checks.push('The available records do not establish this batch as verified.'); }
+      }
+    }
+    checks.push('External NAFDAC, manufacturer, importer, and traceability APIs are not connected in this prototype.');
+    this.recordPharmacyMedicineEvent({ pharmacyId, productId: product?.id, batchId: matchedBatches[0]?.id, batchNumber: matchedBatches[0]?.batchNumber, type: 'Barcode checked', quantity: 0, actor, result: status, details: `${identifier.trim() || '(empty scan)'}: ${checks.join(' ')}` });
+    return { product, batches: matchedBatches, status, checks };
   },
 
   getAppointmentRequests(patientId?: string): HospitalAppointmentRequest[] {

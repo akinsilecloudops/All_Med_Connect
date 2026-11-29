@@ -26,7 +26,7 @@ export interface BrandingConfig {
 }
 
 export const defaultBranding: BrandingConfig = {
-  appName: 'NIHMS Nigeria',
+  appName: 'ALL-Med Connect',
   logoUrl: '', // empty means use DefaultLogo SVG
   faviconUrl: '', // empty means default favicon
   primaryColor: '#0E7C8F', // Care Teal
@@ -35,8 +35,8 @@ export const defaultBranding: BrandingConfig = {
   backgroundColor: '#070a13', // Very dark slate
   cardColor: '#0c0f1e', // Dark slate
   fontFamily: 'Outfit',
-  welcomeTitle: 'National Integrated Healthcare Management System',
-  welcomeSubtitle: 'Centralized Longitudinal EMR, Biometric Emergency ID & Clinical Resource Discovery',
+  welcomeTitle: 'ALL-Med Connect',
+  welcomeSubtitle: 'Connected care, verified providers, and medicine traceability',
   pageContent: 'Connect patients, hospitals, doctors, pharmacies, and licensed financial partners across Nigeria through a unified digital healthcare infrastructure.',
   paymentGateway: 'paystack',
   gatewayPublicKey: '',
@@ -67,7 +67,7 @@ export function BrandingProvider({ children }: { children: React.ReactNode }) {
         try {
           const parsed = JSON.parse(stored);
           // Merge with default in case of missing keys
-          setBranding({ ...defaultBranding, ...parsed });
+          setBranding({ ...defaultBranding, ...parsed, appName: parsed.appName === 'NIHMS Nigeria' ? defaultBranding.appName : parsed.appName });
         } catch (e) {
           console.error('Failed to parse branding config:', e);
         }

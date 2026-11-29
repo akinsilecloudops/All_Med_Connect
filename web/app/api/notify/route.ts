@@ -12,7 +12,7 @@ export async function POST(request: Request) {
     }
 
     const apiKey = process.env.RESEND_API_KEY;
-    const fromEmail = process.env.RESEND_FROM || 'MODINSClinic Telemedicine <onboarding@resend.dev>';
+    const fromEmail = process.env.RESEND_FROM || 'ALL-Med Connect Telemedicine <onboarding@resend.dev>';
 
     if (!apiKey) {
       console.warn('RESEND_API_KEY is not configured. Real email could not be sent. Logging email content:');

@@ -8,7 +8,7 @@ import PublicFooter from './components/PublicFooter';
 import { SectionHead, CtaBand } from './components/PageSections';
 
 const stats = [
-  { v: '10', l: 'connected care modules' },
+  { v: '11', l: 'connected care modules' },
   { v: '5', l: 'role-based workspaces' },
   { v: '4', l: 'launch cities' },
   { v: '24/7', l: 'emergency lookup' },
@@ -19,6 +19,7 @@ const features = [
   { icon: Search, title: 'Find the right hospital', text: 'Filter by specialist, equipment and bed type, with live availability and freshness times.' },
   { icon: Fingerprint, title: 'Fingerprint emergency ID', text: 'Identify an unconscious patient in seconds. Treatment always starts first.' },
   { icon: Pill, title: 'Digital prescriptions', text: 'Doctors prescribe, pharmacies dispense, and every step is recorded.' },
+  { icon: Pill, title: 'Medicine traceability', text: 'Pharmacies track stock by batch, check product identifiers, and connect dispensing to a patient’s medication history.' },
   { icon: Wallet, title: 'Emergency fund', text: 'Save for the unexpected with a licensed financial partner. Hospitals can request payment.' },
   { icon: PhoneCall, title: 'Family & consent', text: 'Notify the right people and record consent from someone legally able to give it.' },
 ];
@@ -58,13 +59,13 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 lg:grid-cols-2 lg:py-24">
           <div className="space-y-6">
             <span className="inline-block rounded-full bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#0A6474] ring-1 ring-[#CBE8EE]">
-              National Integrated Healthcare Management System
+              Connected care across Nigeria
             </span>
             <h1 className="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
               Your health records, wherever you need care.
             </h1>
             <p className="max-w-xl text-lg text-[#5B6B7F]">
-              NIHMS connects patients, hospitals, doctors and pharmacies across Nigeria, so the right information is
+              ALL-Med Connect connects patients, hospitals, doctors and pharmacies across Nigeria, so the right information is
               always there at the right moment.
             </p>
             <div className="flex flex-wrap gap-3">
@@ -99,7 +100,7 @@ export default function HomePage() {
 
       {/* Features */}
       <section className="mx-auto max-w-6xl px-5 py-20">
-        <SectionHead title="Everything care teams and patients need" text="Six core capabilities that work together in one system." />
+        <SectionHead title="Everything care teams and patients need" text="Seven core capabilities that work together in one system." />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map(({ icon: Icon, title, text }) => (
             <div key={title} className="rounded-2xl border border-[#E3E8EF] bg-white p-6">

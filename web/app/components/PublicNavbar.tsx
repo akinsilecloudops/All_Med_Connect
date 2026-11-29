@@ -12,6 +12,7 @@ const LINKS = [
   { href: '/pricing', label: 'Plans' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
+  { href: '/emergency', label: 'Emergency hospitals' },
 ];
 
 export function ClinicalBrandMark({ className = 'w-9 h-9' }: { className?: string }) {
@@ -33,8 +34,8 @@ export default function PublicNavbar() {
         <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
           <ClinicalBrandMark />
           <span className="leading-tight">
-            <span className="block text-base font-semibold text-[#0F1B2D]">NIHMS</span>
-            <span className="block text-[11px] text-[#5B6B7F]">National Integrated Healthcare</span>
+            <span className="block text-base font-semibold text-[#0F1B2D]">ALL-Med Connect</span>
+            <span className="block text-[11px] text-[#5B6B7F]">Connected healthcare network</span>
           </span>
         </Link>
 
